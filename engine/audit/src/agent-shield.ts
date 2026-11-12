@@ -277,6 +277,16 @@ export function createAgentShield(options: ShieldOptions = {}) {
     whitelistView(): string[] {
       return [...whitelist];
     },
+
+    /**
+     * Hook 注入规则只读视图（供跨扫描器口径同步验收取用）。
+     * 存在理由：rm -rf 豁免收紧是 rules（skill-safety）与本扫描器双侧同口径交付，
+     * F-18 探针须从本侧取同款 pattern 做同构对照——此前无此导出，探针组长期
+     * skip（口径同步实际未验证）。返回冻结副本，外部不得改写规则表。
+     */
+    hookRules: Object.freeze(
+      HOOK_INJECTION_PATTERNS.map((r) => Object.freeze({ ...r })),
+    ) as ReadonlyArray<{ pattern: RegExp; severity: 'FAIL' | 'WARN'; message: string }>,
   };
 }
 
