@@ -208,7 +208,7 @@ One command selects your mounting tier: `install.sh --platform <platform-name>` 
 
 ## v1.9.0: Judgment Foundation - Stage 4 (Consumption & Closeout)
 
-🧩 **The judge goes from "engineering-integrable" to "closeout-provable"** — final stage of the four-stage judgment foundation: criteria domains expanded, local judge head wired in, four-layer performance standards and comparison readings all landed (release-gate PASS · 78/80 checked):
+🧩 **The judge goes from "engineering-integrable" to "closeout-provable"** — final stage of the four-stage judgment foundation: criteria domains expanded, local judge head wired in, four-layer performance standards and comparison readings all landed (release-gate PASS · 79/80 checked):
 
 | Capability | One-liner | Access |
 |---|---|---|
