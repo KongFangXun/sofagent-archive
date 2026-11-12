@@ -826,8 +826,10 @@ function buildPrecheckEvidence(runDir, stepDef, target = '') {
             // precheck 里却被判 P0）。机器判定字段必须随行注入，prompt 的硬消费才有
             // 数据可消费。
             const mv = m.machineVerdict ? ` 〚machineVerdict=${m.machineVerdict}〛` : '';
+            // v1.9.0 R5 C-2：豁免理由随行注入（worker 须能核「凭什么免」而非只看免了）
+            const er = m.exemptReason ? ` 〚reason:${String(m.exemptReason).slice(0, 160)}〛` : '';
             const refs = Array.isArray(m.scenarioRefs) && m.scenarioRefs.length ? ` 〚锚:${m.scenarioRefs.join(',')}〛` : '';
-            lines.push(`    * ${m.title ?? '(无标题)'}${mv}${refs}`);
+            lines.push(`    * ${m.title ?? '(无标题)'}${mv}${er}${refs}`);
           }
         }
         if (Array.isArray(data.scenarios)) {
@@ -2491,21 +2493,37 @@ async function runCoveragePrecheck(runDir, target) {
   const changelogModules = parseChangelogModules(changelogRel);
   const scenarios = parseAcceptanceScenarios();
 
-  // 豁免清单（playbook/.coverage-exempt）：标题命中的 changelog 模块标 exempt——
+  // 豁免词表（playbook/.coverage-exempt）：标题命中的 changelog 模块标 exempt——
   // 非交付性章节（如修复批施工记录）不参与场景对账（与 check-review-system ⑥段同一豁免源）
+  // v1.9.0 R5 C-2 修复：除关键词外同时取该词上方最近的注释块作为 exemptReason 留痕
+  // （verdict 要求「EXEMPT 须有理由」，此前只标 EXEMPT 不落理由 ⇒ coverage 判「无依据豁免」）。
   let exemptKeywords = [];
+  const exemptReasons = new Map();
   const exemptPath = join(process.cwd(), 'playbook/.coverage-exempt');
   if (existsSync(exemptPath)) {
-    exemptKeywords = readFileSync(exemptPath, 'utf-8').split('\n').map((l) => l.trim()).filter((l) => l !== '' && !l.startsWith('#'));
+    let pending = [];
+    for (const raw of readFileSync(exemptPath, 'utf-8').split('\n')) {
+      const l = raw.trim();
+      if (l === '') { pending = []; continue; }
+      if (l.startsWith('#')) { pending.push(l.replace(/^#+\s*/, '').trim()); continue; }
+      exemptKeywords.push(l);
+      // 只保留信息量注释（去分隔线装饰），并为每个关键词留最近一段理由
+      const info = pending.filter((s) => s.length > 8 && !/^[─=-]+$/.test(s));
+      if (info.length) exemptReasons.set(l, info.slice(-3).join(' / '));
+      pending = [];
+    }
   }
   for (const m of changelogModules) {
-    if (exemptKeywords.some((k) => (m.title || '').includes(k))) {
+    const hit = exemptKeywords.find((k) => (m.title || '').includes(k));
+    if (hit !== undefined) {
       m.exempt = true;
       // 20261007-03 假收敛修复（D-2）：exempt 判定机器化——命中豁免词的模块直接标
       // machineVerdict='EXEMPT'，coverage worker 须照抄（prompt 同批改硬消费：
       // meta.changelog[].machineVerdict==='EXEMPT' ⇒ 跳过对账标 EXEMPT 不计缺口，
       // 不再依赖 LLM 自由裁量——run-02/03 两轮 coverage 判读漂移的根因）。
       m.machineVerdict = 'EXEMPT';
+      // v1.9.0 R5 C-2：豁免理由随 precheck 落盘（词表注释即理由源，空则显式标注待补）
+      m.exemptReason = exemptReasons.get(hit) || '未登记理由（词表注释缺失，须补 reason+trigger）';
     }
   }
 
