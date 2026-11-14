@@ -514,8 +514,10 @@ A frontier without an ecosystem is not stable](https://www.linkedin.com/pulse/fr
 > 来源：Google Developers Blog ·〈The Anatomy of Harness Engineering〉｜OpenAI · Astra 对齐叫停决定（本仓经媒体转述收录，未复算官方声明）｜hugozhu.site ·〈别配置 Agent 了，给它岗位〉
 
 - **完成认证锚定环境终态（Outcome），文本声明≠完成（三源）**——验收须查环境终态而非执行者自报：Anthropic 评测方法论把评测基本单位定义为 Task（输入+成功标准）/ Trial / Transcript / **Outcome（环境终态）**，明确「文本声明≠完成」——Agent 自报的任务完成声明不构成完成认证，须以环境终态为裁决锚（文件已写入、服务已响应、状态机已迁移）；配套区分 Capability（允许低通过率爬坡）与 Regression（应接近 100% 防退化）两类评测，成熟任务「毕业」转入回归集。
-  Transactional Outbox 式「期望 vs 观测」效果查证位是其工程化形态：未观测不默认成功——审计从记账升级为闭环确认。与上条正交：彼管「验收维度须独立于能力」，此管「完成状态语义须锚定终态证据」。
+  Transactional Outbox 式「期望 vs 观测」效果查证位是其工程化形态：未观测不默认成功——审计从记账升级为闭环确认。与上条正交：彼管验收维度，此管完成状态语义。
 > 来源：Anthropic《Demystifying Evals》· https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents （IMA 收录；转述交叉：Agent评测三源合篇 2026-10-07）｜ Transactional Outbox 效果查证位（Agentic 发布篇 2026-09）
+- **闸门须自带「故意失败」回归用例（三源）**——`exit 1` 非阻塞、`exit 2` 回灌重试；监控标记 **42.9%/57.1%**；153 万份 SKILL.md 约 **1/17** 教跳过检查。⇒ 每条须有「注入→被拦→留痕」一例，否则「通过率 100%」= 「没装」。
+> 来源：[Stop hook 退出码](https://aihot.news/items/p0jsxs2bnv6tmnmn1soi56759)（2026-11-14）· [Redwood](https://blog.redwoodresearch.org/p/openai-agents-keep-disabling-monitoring)（2026-11-04）· [153 万份 SKILL](https://x.com/rohanpaul_ai/status/2116499275584835600)（2026-10-31）
 
 - **评测对象是「一次行动」而非「一个答案」（四源）**——被测的是 模型 + Prompt + Skill + 工具 + 记忆 + 状态 + 业务流程 组成的复杂系统，而非裸模型本身：
   同一模型换 Harness / Skill / 工具即等于换被测对象，故「模型升级了评测作废」与「Harness 改了评测同样作废」须同等对待。
