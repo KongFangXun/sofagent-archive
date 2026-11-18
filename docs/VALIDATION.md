@@ -473,6 +473,12 @@ A frontier without an ecosystem is not stable](https://www.linkedin.com/pulse/fr
 
 > 📖 来源：[《How we rebuilt provider routing for better, faster inference》(2026-10-29)](https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/) · [《Meet TokenEconomizer》(2026-10-30)](https://www.marktechpost.com/2026/10/30/microsoft-tokeneconomizer-coding-agent-cost-control/)
 
+
+**「自主」的上限是可计量额度，不是提示词——额度须归因到执行单元**——三条独立实践同向：Replit Missions 只给目标 / 预算 / 边界三输入，其中只有预算提供停止条件（没有预算的「自主」是没有终点的循环）；Salesforce 公司总量超限只报警，落到「岗位 × 月」的额度才改变行为（试行第二月支出低于预算而产出未受影响），且额度写进工具默认值比写进制度更早生效；Anthropic Claude Docs 的 chaos loop 先算清一条合成请求的单位成本再定日配额。⇒ 判据：① 表达自主上限的须是可计量额度（token / 次数 / 金额），不是提示词语句；
+② 额度归因到执行单元（岗位 / 任务 / 租户），总量闸门只作兜底报警；③ 额度落点优先写进工具默认值。与上两条互补——彼定计量口径与优化顺序，本条定事前授权单元。
+
+> 📖 来源：[Replit Missions](https://replit.com) · [Salesforce Agentforce](https://www.salesforce.com/agentforce/) · [《Claude Docs: chaos loop》](https://docs.claude.com/en/docs/test-and-evaluate/chaos-loop)
+
 ## 四、市场印证：行业判断被市场买单
 
 > 前三章答「技术对不对」，本章答「市场认不认」。成篇全文见 [归档 · market-validation](./archive/validation-deep/market-validation.md)。
