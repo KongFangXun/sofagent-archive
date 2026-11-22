@@ -1,4 +1,11 @@
+# 来源块存量债台账（Face 3b 集合相等基线）
+# 格式：缺链接|缺日期 <TAB> 文件 <TAB> 计数；注释行与空行不参与比对
+# 记账原则：只记「确实无法清偿」的债——产品页/文档页本身不带发布日、或原文已下线不可核；
+#          凡是能核到真实发布日的，一律补进来源块而不是记在这里（本文件变大 = 债变多，属负面信号）。
 缺日期	SECURITY.md	1
 缺日期	docs/ARCHITECTURE.md	1
 缺日期	docs/ROADMAP.md	1
+# docs/VALIDATION.md L480：Replit Missions 首页 / Salesforce Agentforce 产品页 / Claude Docs chaos-loop 文档页——
+# 三者均为产品/文档页而非带发布日的文章；chaos-loop 原文站已按地区跳转（2026-11-22 实测不可达），日期无法核实，故记债不补日期。
+缺日期	docs/VALIDATION.md	1
 缺链接	SECURITY.md	1
