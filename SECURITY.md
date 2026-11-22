@@ -680,6 +680,13 @@ install.sh 是一键安装脚本：写 `~/.sofagent/`（数据，700）与 `~/.l
 - 每次 `npm install` 后运行 `npm audit`
 - 内网环境建议预装 @langchain/langgraph 并验证安装通过后再部署
 
+**依赖完整性的判据是内容，不是版本号，也不只是发布者身份**：真版本号的内容也可被换（LiteLLM v1.107.0 在 PyPI 上存活约 103 分钟、约 4.9 万次下载；Cursor 扩展 2.1.312 由市场缓存被替换），
+「官方账号发布」只证明发布者身份、不证明这个包是谁构建由谁上传 ⇒ 完整性只能锚在哈希/签名上，并落成**安装清单**（来源·版本·内容哈希·安装时间），否则审计答不出「这台机器上跑的是谁的代码」。
+镜像与权重同一原则：浮动 `latest` 标签会在不请求恶意版本号的情况下取到恶意构建 ⇒ 容器 digest 须一并入清单；把干预程序放进训练必须加载的 T5 权重文件、启动训练即执行 ⇒ 依赖与权重的加载前校验须视同代码。
+
+> 来源：Wiz《Supply Chain Attack Targeting LiteLLM》(2026-10-21) · https://threats.wiz.io/all-incidents/supply-chain-attack-targeting-litellm ｜ 晚点LatePost《被破坏的训练·Goku》(2026-10-23，无公开 URL)
+> ｜ Cursor《Security notice — malicious Anthropic.claude-code 2.1.312 / 2.1.313》(2026-10-30) · https://cursor.com/blog/claude-code-extension-security-notice
+
 **@automerge/automerge 现状声明（v1.3.5 迁移后实态）**：
 
 v1.3.5 交付 4b 起，CRDT 依赖已从旧包 `automerge@1.0.1-preview.7`（preview 版，精确锁定防意外升级）整体切换为 **`@automerge/automerge@^3.4.1`**（Rust WASM 稳定核心，core 与 orchestrator 两包声明）。旧包名已废弃不再使用。

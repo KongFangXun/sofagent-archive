@@ -255,6 +255,21 @@ Loop 真正的瓶颈是 **Verifier**（定义什么是合格、何时算完成�
 
 > 📖 [Linear · Refactoring CI for the AI coding verification crunch](https://aihot.news/items/cmublfs5a03bcro0lebbtf8fb)
 
+### 诊断与修复是两段，自动化率须分段报
+
+**把「诊断」和「修复」合成一个自动化率，会把真正的瓶颈藏起来**：诊断只需要证据，修复要改动权、回归验证与责任归属，两者的可自动化边界差一个数量级。OpenAI 性能工厂把这条量化了——三个多月 1,700+ 次自动调查、
+600+ 定位到根因（约三分之一），其中约 400 例推进到修复提案，约 50 个上线修复受其影响、约 15 个以 Agent 原样提交的 PR 合入。诊断接近全自动，落地仍在百分之一量级。故任何「自动化率」须分列两段，并标注缺的是证据还是改动权。
+
+> 📖 来源：OpenAI《How OpenAI's Performance Factory keeps ChatGPT fast》(2026-11-19) · [原文](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/)｜腾讯技术工程「自进化飞轮」（「评测→落地」单列为一条通路，断点写作「知道有问题但不会改」，无公开 URL）｜GDPx 基准（12% 完全自主可交付率，无公开 URL）
+
+### 收益读数须与失败侧同表
+
+**只报正向产出的收益读数不可采信**：三个口径都须成对——① 交付量配**回滚率**（AI 单独批准 0.10% vs 人工约 1/200，但**按风险档分层后**仅「可比」，故只能说不劣于）；② 单任务成本配**放弃率**（便宜可能来自提前收工）；
+③ 「有效应」配**假阳性率与噪声基线**（4 个编码智能体在无效应数据上 54%–98% 报出 p<0.05，子样本重放把假阳性压到 5.1%）。缺失败侧的读数不是保守估计，方向可能相反。
+
+> 📖 来源：Runway《Building a Software Factory》(2026-11-20) · [原文](https://runwayml.com/news/engineering/building-a-software-factory)｜Eugene Yan《How Public Evals Work and Fail, and What Should Change》(原文未标发布日) · [原文](https://eugeneyan.com/writing/public-evals)｜
+> 密歇根大学论文（2026-11 发布，经 @rohanpaul_ai 转述）· [转述](https://x.com/rohanpaul_ai/status/2123883512780775790)
+
 ### 独立第三方评估的成立条件：权限对等与发布权归属
 
 「独立评估」是形容词，容易被自评冒用——把它落成两条可机械核对的规则，缺任一项即退化为自评：① **权限对等**——评估方可否取得与内部团队对等的访问（含事件窗口外记录、涉密员工访谈），而非仅看厂商备好的材料；② **发布权归属**——评估方能否单独公开发布结论、厂商不得否决，厂商删节权限于「预定义类别」并允许评估方公开质疑。
