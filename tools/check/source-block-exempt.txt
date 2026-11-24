@@ -9,3 +9,6 @@
 # 三者均为产品/文档页而非带发布日的文章；chaos-loop 原文站已按地区跳转（2026-11-22 实测不可达），日期无法核实，故记债不补日期。
 缺日期	docs/VALIDATION.md	1
 缺链接	SECURITY.md	1
+# 2026-11-23 知识库落盘批新增两处「缺链接」债——两条落盘判据的来源均为机构一手报告/口头转述，无可稳定访问的原文 URL（Rohan Paul 转述的 X 帖与闭门报告、OpenAI Alignment 内部对照、Training Natural Schemers 论文页），按 SOP「读者无法据此访问的一律不写」不补链接、只留机构 + 作品名 + 发布日，故记账而非硬造 URL。
+缺链接	docs/ARCHITECTURE.md	1
+缺链接	docs/VALIDATION.md	1

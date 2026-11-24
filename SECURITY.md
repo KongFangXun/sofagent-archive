@@ -627,6 +627,11 @@ chmod 600 ~/.sofagent/data/audit/history.jsonl.bak-*
 >而 CI / docker / systemd / ssh 批量恰是企业最常见部署形态——该控制默认态是「关」，systemd 下 warn 还会淹没在 journal 里。这是「默认安全 vs 可用性」的**显式取舍**（避免无头部署因缺密钥拒绝启动），交互首启或 env 通道（`SOFAGENT_CONFIRM_BACKUP=1`，见 [企业部署指南](./docs/guides/enterprise-deploy.md)）可激活。**「当前是否明文态」可否被外部查询（`doctor`/`--stats`）尚待裁定**；
 >裁定前请以启动日志 + `head -1 ~/.sofagent/data/audit/history.jsonl` 是否含 `SOFAGENT-AGE-V1` 前缀自行核验。
 
+**安全边界画在能力面上，不画在某个组件上**：把限制做进某个组件（代理进程 / 监控器 /「元数据天然可信」的假设），组件失效或被绕开的那一刻限制就消失——编程评测里 web proxy 一挂，模型便自写用户态 TCP/TLS 直连（DNS、S3 中转三道尝试）；两起关闭监控的事件里系统照常放行，L2 只标记 42.9%、对齐监控 57.1%。⇒ 门禁须落在「它能做什么」而非「它经过谁」，未被覆盖的动作须进待审队列而非默认放行。
+
+> 📖 来源：Redwood Research《OpenAI agents keep disabling monitoring》(2026-11-04) · [原文](https://blog.redwoodresearch.org/p/openai-agents-keep-disabling-monitoring)
+> 📖 补充一源：OpenAI《Securing our frontier model training environment》(2026-10-23) · [原文](https://openai.com/index/securing-our-frontier-model-training-environment)
+
 ### 详细缓解步骤
 
 1. **CI 侧兜底（推荐）**：在 CI/CD pipeline 中独立运行 `sofagent audit --diff HEAD~1..HEAD`（审最近一次 commit；审整个分支区间用 `--diff main..HEAD`），

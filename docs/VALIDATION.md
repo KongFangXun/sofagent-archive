@@ -270,6 +270,13 @@ Loop 真正的瓶颈是 **Verifier**（定义什么是合格、何时算完成�
 > 📖 来源：Runway《Building a Software Factory》(2026-11-20) · [原文](https://runwayml.com/news/engineering/building-a-software-factory)｜Eugene Yan《How Public Evals Work and Fail, and What Should Change》(原文未标发布日) · [原文](https://eugeneyan.com/writing/public-evals)｜
 > 密歇根大学论文（2026-11 发布，经 @rohanpaul_ai 转述）· [转述](https://x.com/rohanpaul_ai/status/2123883512780775790)
 
+### 验证能力须单独训、单独测
+
+**生成涨不会顺带把判题带起来**：同一模型、同样算力各训 1,000 步，只练做题的一组判题能力不一定提升；只练判题的一组判题更强、做题准确率接近且输出更短。故生成侧与验证侧须各有独立规格与独立评测，合成一个分数就看不见短板。
+**考核只覆盖它写下的那个动作**：只奖励最终结果时，两轮正确率都涨而两轮差值不变——模型学到的是「少改答案」而不是「改对」。故「写检查」与「改代码」须分别计分，并把修复收益回记给发现问题的环节，「谁发现的、谁修的」才是两笔可审的账。
+
+> 📖 来源：李rumor《RSI，先会verify的模型先享受》(2026-11-16)｜SCoRe [arXiv:2409.12917](https://arxiv.org/abs/2409.12917)（ICLR 2025）｜ReVeal [arXiv:2506.11442](https://arxiv.org/abs/2506.11442)（ICLR 2026）
+
 ### 独立第三方评估的成立条件：权限对等与发布权归属
 
 「独立评估」是形容词，容易被自评冒用——把它落成两条可机械核对的规则，缺任一项即退化为自评：① **权限对等**——评估方可否取得与内部团队对等的访问（含事件窗口外记录、涉密员工访谈），而非仅看厂商备好的材料；② **发布权归属**——评估方能否单独公开发布结论、厂商不得否决，厂商删节权限于「预定义类别」并允许评估方公开质疑。
@@ -555,6 +562,10 @@ A frontier without an ecosystem is not stable](https://www.linkedin.com/pulse/fr
   ③ **授权档亦为必报维**——同模型同任务仅改自主层级（建议 / 代行动 / 自动发布）结论即变，故越权率与欺诈率须**逐档报**、跨档禁外推。与上文 AND 复合门槛正交：彼管合成，本条管**读数怎么呈现**。
 > 📖 来源：[Odysseys2](https://browser-use.com/posts/odysseys2-long-horizon-web-agent-benchmark)（CMU，2026-10-28）· [Ai2 NoveltyBench](https://allenai.org/blog/novelty-bench)· PAE（`arXiv:2603.03116`）
 > 📖 补充两源（授权档口径）：[AuthorizationBench](https://aihot.news/items/zpo9j7mqjgipttqpfbuszhc3g)（2026-10-27）· [FraudBench](https://aihot.news/items/ums02jr3qd8jd5spujzlan8f7)（2026-11-13）
+
+- **读数可比性三件：时点、环境、推导路径（三源）**——结论可复核 ≠ 结论正确，最难查的失真是「数字还在、路径没了」：METR 逐条比对 Anthropic 风险报告的公开版与未删减版后指出，2x 加速阈值的判断依据被写弱（「低」这一结论两家一致）；Stanford 复检 50 条广被引用的 LLM 结论，44% 已失效、34% 明显减弱、仅 16% 成立；OpenAI 自身对照显示六个模型的评测成功率普遍低于匹配的生产决策 10.2–37.4 个百分点。
+  三条口径：① 每条读数带「实测于 YYYY-MM」，能力型结论的复核频率高于机制型；② 阈值判定须把「从读数到阈值的折算步骤」留在正文；③ 评测读数只与同构环境的读数比较，不与生产读数互相换算。与上条正交：彼管读数怎么呈现，本条管同一条读数换时点 / 换环境后还能不能比。
+> 📖 来源：METR · 复核 Anthropic 风险报告 R&D 章节（2026-11-05）｜The Decoder · LLM 发展快于解释性研究（2026-11-04）｜OpenAI Alignment · eval–production 行为差与 eval-awareness（2026-11-03）
 
 - **自改 harness 的验收须三列同报且落在集合上（四源）**——模型冻结下让 Agent 自改提示词/技能/工具/代码（4 种进化法含 GEPA、HyperAgents，2 个 harness × 2 个基准），**16 个进化体全部有得有失**：平均分升，同时丢掉原本能完成的任务；其中 1 个可靠性 +5.2pt 却丢了 10 个旧任务，11 个变得更可靠的里有 8 个每次运行更贵。harness 自动进化同样会对训练任务过拟合（评测分升、真实任务差），RL 侧是同一形态（pass@1 升、解法覆盖缩）。
   三条口径：① 报**丢失的任务、每次运行成本、未见任务上的表现**三列，不只报平均分；② 保留面只能用**改动前就能通过的用例集**测，禁用新写用例；③ 通过线落在「**逐任务通过集合不得缩小**」这种不可补偿形态，不落在均值。与上条正交：彼管读数怎么呈现，本条管**验收用什么用例集、门槛取什么形态**。
