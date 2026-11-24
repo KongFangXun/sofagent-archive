@@ -217,7 +217,7 @@ One command selects your mounting tier: `install.sh --platform <platform-name>` 
 | **Local judge head** | judge-local five-ring fail-closed — missing weights/sha mismatch refuse to judge, **never falling back to LLM**; four-part receipt (criteria version / weights sha16 / readings / time) | CLI reachable (`sofagent orchestrator judge-local`) |
 | **Reproducible judgment replay** | judge-replay — manifest fingerprint check + state snapshot → offline replay of the same probability distribution | CLI reachable (`sofagent orchestrator judge-replay`) |
 | **Call-density readings** | 74 batched requests vs 370 serial calls reported separately (mixing them fakes the packing win) | In-process (judge() exit hook) |
-| **Dual-channel format-failure** | Typed interface 0% vs text channel 14.86% — quantified channel-bias reading (format failure ≠ capability gap) | Archived (datasets/v19-density/) |
+| **Dual-channel format-failure** | Typed interface 0% vs text channel 14.86% — quantified channel-bias reading (format failure ≠ capability gap) | CLI reachable (`node datasets/format-failure-two-channel-run.mjs`) |
 | **Exam-discipline lint ⑧⑨** | Weak-predicate hints (existence/process-success alone proves nothing) + coverage-explicit batch hint ("what wasn't checked" must be registered) | SDK-face |
 | **Offline drill** | offline-drill three pieces (zero-network assertion / isolated-HOME audit / verify-chain HMAC) rerunnable and archived | CLI reachable (`bash tools/check/offline-drill.sh`) |
 

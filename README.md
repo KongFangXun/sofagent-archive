@@ -193,7 +193,7 @@ sofagent 不造 Agent——交付的是让任何 Agent 被管住的那一层（�
 | **判定头本地推理** | judge-local 五环 fail-closed——权重缺失 / sha 不符拒绝判定**不回落 LLM**；回执四件（判据版本 / 权重 sha16 / 读数 / 时间） | CLI 可达（`sofagent orchestrator judge-local`） |
 | **判定可复现重放** | judge-replay——三件套指纹核对 + state 快照 → 离线重放同一概率分布 | CLI 可达（`sofagent orchestrator judge-replay`） |
 | **判定调用密度落数** | 打包 74 请求 vs 串行 370 调分列（混报会把打包成效记成假象） | 进程内自动（judge() 出口埋点） |
-| **格式破坏率双通道** | 类型化接口 0% vs 文本通道 14.86%——对照通道偏置的量化读数（格式失败 ≠ 能力差距） | 归档读数（datasets/v19-density/） |
+| **格式破坏率双通道** | 类型化接口 0% vs 文本通道 14.86%——对照通道偏置的量化读数（格式失败 ≠ 能力差距） | CLI 可达（`node datasets/format-failure-two-channel-run.mjs`） |
 | **出卷纪律 lint 软⑧⑨** | 弱预言信号提示（存在性/进程成功类单独不构成证据）+ 覆盖显式批级提示（「没查什么」须登记） | SDK 面 |
 | **断网可用演练** | offline-drill 三件（零网络断言 / 隔离 HOME 审计 / verify-chain HMAC）可复跑留档 | CLI 可达（`bash tools/check/offline-drill.sh`） |
 
