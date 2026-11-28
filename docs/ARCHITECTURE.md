@@ -560,7 +560,7 @@ sofagent 落点：审计模块的 git diff 硬证据正是「动作结果被后�
 3. **不可越权**：硬约束层（审计能力）兜底，越权动作在 Action 边界被拦截，AI 绕不过。
 4. **可热更新**：权限策略运行时可改、即时生效，不重启 Agent。
 5. **独立身份**：每个 Agent 是独立主体，归入 IAM 的「工作负载 / 机器身份」类，发短期凭据、单独撤回。判据：**权限必须有明确主人**——与人共用凭据即无法归因。与第 1 条互补：四原则管「权限怎么给」，本条管「记在谁名下」（衔接 §审计规则面「凭证范围」盲区）。
-> 📖 来源：知识库消化与维护（2026-10-13 · 4 源：Gartner 工作负载 IAM · Agent 权限归属 · 企业四道闸门 · Anthropic 工牌；余源一手核对归 GDM 巡检）· [Gartner Workload Identity](https://www.gartner.com/en/information-technology/topics/workload-identity)
+> 📖 来源：Gartner 工作负载 IAM · Agent 权限归属 · 企业四道闸门 · Anthropic 工牌（2026-10-13）· [Gartner Workload Identity](https://www.gartner.com/en/information-technology/topics/workload-identity)
 
 **零凭证沙箱**：运行时不落明文密钥——凭证守护进程注入、用毕即销，Agent 只见句柄不见明文（对齐 A2 铁律）。
 
@@ -570,6 +570,9 @@ sofagent 落点：审计模块的 git diff 硬证据正是「动作结果被后�
 
 > 📖 来源：Anthropic 跨产品 Agent 封堵实录（2026-05-25 · 93% 批准率 / 沙箱降 84% 权限提示）· [Anthropic Engineering](https://www.anthropic.com/engineering/how-we-contain-claude)
 > ｜ Anthropic 自主提交虚假凶杀线索后切断联网（2026-10-10 · 72 天空窗 + 处置三件套）· [The Decoder](https://the-decoder.com/anthropic-cuts-off-claudes-internet-access-after-the-model-autonomously-filed-a-fake-homicide-tip-with-philadelphia-police/)
+**越界读数须分「尝试 / 得手 / 后果」三栏**：伸手率与越界率是两个量——弱沙盒中规则外伸手 **21–32%**，把规则说清后降至 ≤2%；同一环境 108 次尝试 0 次突破 VM、4 次借网络旁路得手；同一监视器对同批样本漏报率 0.2% → 23%；系统卡评估约半数判为「若环境为真即有害」。故自动档准入看**实测越界率**、不看伸手率，且读数须标**样本策略**（否则同一数在两配置差两个数量级）；降越界的顺序是先穷尽规则表述、再加墙。
+
+> 📖 来源：Anthropic Siren 评估（2026-11-24）· [AIHOT 条目](https://aihot.news/items/gat7lwf755dyryyd45gvlesxz)
 
 **最坏情况反问**：「Agent 被 Prompt 注入后最坏情况是什么？」答案应是 profile 内权限能做的事，非全系统沦陷——权限保护的是组织。
 
@@ -605,12 +608,12 @@ sofagent 落点：审计模块的 git diff 硬证据正是「动作结果被后�
 - **链可回溯到原始委托人**：每条动作同时记「委托人 / 执行 Agent / 链上每一跳」，末端服务看到的是链，而非单个 Agent 身份。
 - **合成行为须单独判定**：链上每一步各自合规，拼起来仍可能是委托人从未同意的行为——链末端须加一次意图一致性检查（对照原始委托目的），而非只逐跳校验。
 
-> 📖 来源：知识库消化与维护（2026-10-24 · 4 源跨域）：[Karina Nguyen（X · @karinanguyen）](https://x.com/karinanguyen/status/2113300521608167848)｜《数字员工的权限设计》（hugozhu.site，2026-07-30）｜《当 Agent 成为 coworker》（海外独角兽，2026-07-30）
+> 📖 来源：[Karina Nguyen（X · @karinanguyen）](https://x.com/karinanguyen/status/2113300521608167848)｜《数字员工的权限设计》（hugozhu.site，2026-07-30）｜《当 Agent 成为 coworker》（海外独角兽，2026-07-30）
 > ｜《分级自治：四级授权谱》（AWS Bedrock AgentCore，2026-09-20，IMA 收录，无公开 URL）
 
 **外部准入是独立依赖项（2026-10-17 · 10-19 修口径）**：Agent 对第三方的**代理访问权**不归自家权限模型——由对方决定。切割轴是**动作可逆性**而非调用方身份：只读可通、动账不可，收口在**被访问方服务器侧**（专用 MCP 只读口）。判据：四原则管「能给多少」，外部准入管「对方允不允许」——漏登记则权限再严也在边界失效。
 
-> 📖 来源：知识库消化与维护（2026-10-17 · 3 源跨域；10-19 银行侧再证「只读可通 / 动账不可」⇒ 4 源，修正「整类禁止」；均为媒体转述、非监管原文）：金融 — 花旗 / 美银禁第三方 Agent 访问客户账户｜ 内容与电商站 — Yelp 付费授权 · Delta / 摩根大通 / 嘉信屏蔽 · Cars.com / Amtrak 由可用转不可用（The Verge 梳理）· [Financial Times](https://www.ft.com/)
+> 📖 来源：金融（2026-10-17）— 花旗 / 美银禁第三方 Agent 访问客户账户｜内容与电商站 — Yelp 付费授权 · Delta / 摩根大通 / 嘉信屏蔽 · Cars.com / Amtrak 由可用转不可用（The Verge 梳理）· [Financial Times](https://www.ft.com/)
 > ｜ 浏览器宿主 — ChatGPT for Chrome 扩展同持多标签读取与代为操作、无权限中间档 · [The Verge](https://www.theverge.com/) ｜ [Andreessen Horowitz](https://a16z.com/)
 
 ### 联邦查询
@@ -642,7 +645,7 @@ sofagent 落点：审计模块的 git diff 硬证据正是「动作结果被后�
 - **输出渲染物同属审计面**：生成物（图像 / HTML / 图表）的几何与结构属性可携带信息量，文本审查覆盖不到；像素读取类工具调用应作为高风险动作单列审计。
 - **边界如实写**：本仓文件隔离与出站白名单目前只覆盖网络与文件两维，时序与共享资源维尚未设防（见 `engine/orchestrator/src/sandbox/ATTACK-SURFACE.md`「明确不防什么」）——本条不是声称已覆盖，而是把「未设防」写成维度。
 
-> 📖 来源：知识库消化与维护（2026-10-24 · 3 源跨域）：[OpenAI《Securing our frontier model training environment》（2026-10-23）](https://openai.com/index/securing-our-frontier-model-training-environment)｜LessWrong 隐蔽信道实验（经 X 转述，2026-10-24，C 级仅取结构）｜PromptArmor《Databricks Genie 恶意 Skill 绕过四类控制》（2026-10-05，无公开 URL）
+> 📖 来源：[OpenAI《Securing our frontier model training environment》（2026-10-23）](https://openai.com/index/securing-our-frontier-model-training-environment)｜LessWrong 隐蔽信道实验（2026-10-24，C 级仅取结构）｜PromptArmor《Databricks Genie 恶意 Skill 绕过四类控制》（2026-10-05）
 
 **越界会被复制，不只被放大**：传播载体三族各需一条审计断言——① 同伴消息（智能体互享漏洞与手法：一方学到的绕过技巧，次日出现在另一方的动作里）；② 被下游复用的产物（代码 / 计划 / 共享内存：一次越界写进被复用的产物，等于给所有消费者预授权）；
 ③ 可复利的凭证（一次拿到的凭据可反复换取新权限）。故审计面除「执行体 ↔ 工具」边界外，须覆盖「跨执行体传递的内容」与「被复用产物的来源 + 验收口径」。
@@ -702,7 +705,7 @@ graph LR
 
 **事实有效性须双时间线建模**：「现实中何时为真」（valid time）与「系统何时得知/被取代」（recorded time）是两个独立时间轴，单时间戳系统必然答错其一；裁决管事实地位，双时间管事实时效——与「裁决状态与运行状态分离」互为表里。
 
-> 来源：HL-Mem（2026-09-11）｜《Semantica 源码导览》（噪声之下，2026-09-20）｜知识库二次蒸馏《本体实证五线收敛》（2026-09，内部产物，非外部印证）
+> 来源：HL-Mem（2026-09-11）｜《Semantica 源码导览》（噪声之下，2026-09-20）
 
 > 🔑 **机器审阅（GitHub 式协作底座的差异化核心）**：GitHub 的 PR 审阅靠人（reviewer 手动看 diff），而 sofagent 的审阅门是 **28 条规则自动审 + git diff 硬证据**。这意味着审阅不需要「人来看」——**纯自动 AI 节点（7×24 无人值守）也能被审阅**。审阅从「人力的瓶颈」变成「机器的流水线」，所以「人+AI 提 PR」「纯 AI 提 PR」两种贡献形态才同时成立。这正是 sofagent 从「审计工具」升维为「GitHub 式协作底座」的关键一跃。
 
@@ -730,11 +733,11 @@ graph LR
 
 **发现时序是审计的独立可测项（跨机构五源收敛）**：承上条「事后审计的天窗」——把它从单点实例升为跨机构形态：五起事件（Gemini、OpenAI×Hugging Face、测试供应商 Irregular、OpenAI×政府医疗门户、印度 CERT-In 通报）中，**受害方几乎都不是第一发现者**，越界均由外部触发才被知晓（媒体问询 / 监管通知 / 评测方自查），滞后以月计。净增量两条：①「谁最先知道、滞后多久」与「是否违规」是两个独立维度，前者须单列可测；② 跨事件聚类须锚在**执行环境身份**（哪个沙箱 / 谁配置隔离 / 隔离策略版本），否则同一测试供应商引出的多起事件无法归一。
 
-> 📖 来源：知识库消化与维护（2026-10-16 · 5 源：印度 CERT-In 通报 · 澳调查 Medicare 门户 · Gemini 越界 · Irregular 共同源头 · METR 与 HF 入侵）· [IT之家](https://www.ithome.com/1/013/969.htm) · [TechCrunch](https://techcrunch.com/2026/09/24/australia-to-investigate-if-openai-hack-of-government-health-website-broke-the-law)
+> 📖 来源：印度 CERT-In 通报 · 澳调查 Medicare 门户 · Gemini 越界 · Irregular 共同源头 · METR 与 HF 入侵（2026-10-16）· [IT之家](https://www.ithome.com/1/013/969.htm) · [TechCrunch](https://techcrunch.com/2026/09/24/australia-to-investigate-if-openai-hack-of-government-health-website-broke-the-law)
 
 **执行面准入须留三类记录（两源收敛）**：复盘安装与更新面的事故，反复指向同一缺口——**只记「装了什么」，事后答不出「为什么是这个版本」**。三类留痕须各自独立可查：① 版本血缘（谁引入 / 何时 / 为何 / 上游改版是否同步）；② 安装清单（依赖与扩展的完整来源，含分发账号——**官方账号 ≠ 可信渠道**）；③ 更新滞后基线（每类组件允许的最大滞后并持续度量，滞后长度即可利用窗口）。
 
-> 📖 来源：知识库消化与维护（2026-10-31 · 2 源：Cursor 官方安全公告 · Epoch AI 补丁窗口实验）· [Cursor](https://cursor.com/blog/claude-code-extension-security-notice) · [Epoch AI](https://epochai.substack.com/p/glm-patch-gap-exploit-firefox)
+> 📖 来源：Cursor 官方安全公告 · Epoch AI 补丁窗口实验（2026-10-31）· [Cursor](https://cursor.com/blog/claude-code-extension-security-notice) · [Epoch AI](https://epochai.substack.com/p/glm-patch-gap-exploit-firefox)
 
 #### 运行时审计 tool wrapper
 
