@@ -28,7 +28,8 @@
 
 ## 1. DSH 侧 · 宿主 seam 词汇表
 
-宿主包：`@deepseek-ai/dsh-tools` · `@deepseek-ai/dsh-fs` · `@deepseek-ai/dsh-agent` · `@deepseek-ai/dsh-session` · `@deepseek-ai/dsh-hook-protocol`。
+宿主包 11 个。前五族按前缀匹配探测：`@deepseek-ai/dsh-tools` · `dsh-fs` · `dsh-agent` · `dsh-session` · `dsh-hook-protocol`；
+后六族（子代理 / 审批 / 系统提示 / 用户提问 / 目标 / LLM）按**声明形态**探测：`dsh-subagent` · `dsh-user-approval` · `dsh-system-prompt` · `dsh-user-questions` · `dsh-goal` · `dsh-llm`（均带 `@deepseek-ai/` 前缀）。
 下列每个名字都是**宿主 lib 里真实存在的事件字符串**，不是 sofagent 的转述。
 
 <!-- SEAM-VOCAB:DSH-HOST:BEGIN -->
@@ -53,10 +54,22 @@
 | `agent/disposed` | `@deepseek-ai/dsh-agent` | `lib/` | Agent 注销/释放时派发（生命周期终点） | 暂无 |
 | `agent/status` | `@deepseek-ai/dsh-agent` | `lib/` | Agent 生命周期状态每次迁移时派发（载荷镜像当前状态） | 暂无 |
 | `agent/assistant-stream` | `@deepseek-ai/dsh-agent` | `lib/` | 助手流式帧派发（`frame` 为 start / chunk / end 逐帧发布，scope-filtered：按 agent 过滤）——增量输出观测点 | 暂无 |
+| `agent/inbox/inserted` | `@deepseek-ai/dsh-agent` | `lib/` | 收件箱入队（外部消息写入 agent 待处理队列，`agent/inbox/*` 一族） | 暂无 |
+| `agent/inbox/claimed` | `@deepseek-ai/dsh-agent` | `lib/` | 收件箱条目被领取（agent 取走待处理项，可据此算排队时延） | 暂无 |
+| `agent/inbox/discarded` | `@deepseek-ai/dsh-agent` | `lib/` | 收件箱条目被丢弃（未处理即出队的观测点） | 暂无 |
+| `subagent/start` | `@deepseek-ai/dsh-subagent` | `lib/` | 子代理启动派发（`Scoped<SubagentRuntime>`，emit）——子代理生命周期起点 | 暂无 |
+| `subagent/end` | `@deepseek-ai/dsh-subagent` | `lib/` | 子代理结束派发（同上）——子代理产出与耗时观测点 | 暂无 |
+| `approval/request` | `@deepseek-ai/dsh-user-approval` | `lib/` | 审批请求（瀑布流：可改判，宿主按注册顺序等待结果）——工具放行的第二道闸 | 暂无 |
+| `system-prompt/assemble` | `@deepseek-ai/dsh-system-prompt` | `lib/` | 系统提示词装配（瀑布流：可改写最终系统提示） | 暂无 |
+| `user-questions/request` | `@deepseek-ai/dsh-user-questions` | `lib/` | 向用户提问前（瀑布流：可代答或改题） | 暂无 |
+| `goal/changed` | `@deepseek-ai/dsh-goal` | `lib/` | 目标变更派发（emit）——长任务的意图漂移观测点 | 暂无 |
+| `llm/stream` | `@deepseek-ai/dsh-llm` | `lib/` | LLM 流式输出（瀑布流：可观察/改写增量帧） | 暂无 |
 | `session/event` | `@deepseek-ai/dsh-session` | `lib/` | 会话事件流（`session.append` 追加即广播，listener 收 `(session, event)`；`turn/end` / `step/end` 等是 `event.type` 的取值，需自行过滤） | `evolve` |
+| `session/created` | `@deepseek-ai/dsh-session` | `lib/` | 会话创建派发（emit，`Scoped<Session>`；宿主 `lib/index.js` 的 announce 路径真派发）——此前误登在 hook-protocol 名下「仅载荷类型」，本批按实证改归 | 暂无 |
+| `session/flush` | `@deepseek-ai/dsh-session` | `lib/` | 会话落盘检查点（**并行派发**：持久化插件在此 flush 缓冲；宿主自述「subscribe to `session/event`, drain on `session/flush`」） | 暂无 |
+| `session/disposed` | `@deepseek-ai/dsh-session` | `lib/` | 会话释放派发（emit，teardown 通知，按 listener 隔离异常） | 暂无 |
 | `hook/invoked` | `@deepseek-ai/dsh-hook-protocol` | `lib/` | 外部 hook 调用**载荷类型**（经该协议发给仓外 hook 进程，非 ctx 订阅点） | 暂无 |
 | `hook/result` | `@deepseek-ai/dsh-hook-protocol` | `lib/` | 外部 hook 返回**载荷类型**（同上，非 ctx 订阅点） | 暂无 |
-| `session/created` | `@deepseek-ai/dsh-hook-protocol` | `lib/` | 会话创建**载荷类型**（同上，非 ctx 订阅点） | 暂无 |
 | `turn/start` | `@deepseek-ai/dsh-hook-protocol` | `lib/` | Turn 开始**载荷类型**（同上，非 ctx 订阅点） | 暂无 |
 | `turn/end` | `@deepseek-ai/dsh-hook-protocol` | `lib/` | Turn 结束**载荷类型**（同上，非 ctx 订阅点）——in-process 插件要观察 turn 收尾请订阅 `session/event` 并按 `event.type === 'turn/end'` 过滤 | 暂无 |
 <!-- SEAM-VOCAB:DSH-HOST:END -->
@@ -69,18 +82,26 @@ grep -rhoE "['\"]tools/[a-z-]+['\"]" "$B/dsh-tools/lib/"          | tr -d "\"'" 
 grep -rhoE "['\"]fs/[a-z-]+['\"]"    "$B/dsh-fs/lib/"             | tr -d "\"'" | sort -u
 grep -rhoE "['\"]agent/[a-z-]+['\"]" "$B/dsh-agent/lib/"          | tr -d "\"'" | sort -u
 grep -rhoE "['\"][a-z]+/[a-z-]+['\"]" "$B/dsh-hook-protocol/lib/" | tr -d "\"'" | sort -u
-# dsh-session 按**精确名**取：该包内 `session/*` 多数是 `session.append` 的载荷类型
-# （`session/title` / `session/flush` …），只有 `session/event` 是广播订阅点
-grep -rhoE "['\"]session/event['\"]" "$B/dsh-session/lib/"        | tr -d "\"'" | sort -u
+# session 四个真实派发点（其余 session/* 是 append 载荷名；flush 为并行派发）
+for n in session/event session/created session/flush session/disposed; do grep -rhoE "['\"]$n['\"]" "$B/dsh-session/lib/"; done | tr -d "\"'" | sort -u
+# 六族 + agent/inbox/*：只认显式事件声明（'<name>'(this: … 且上文有 @mode）；前缀 grep 会把
+# 同包的事件类型名与错误码（subagent/catalog、approval/asked …）也当成可挂事件
+for p in subagent user-approval system-prompt user-questions goal llm agent; do
+  grep -rhE "^[[:space:]]*'([a-z-]+/)+[a-z-]+'\(this:" "$B/dsh-$p/lib/" | grep -oE "'([a-z-]+/)+[a-z-]+'"
+done | tr -d "'" | sort -u
 ```
 
-> 词汇表**只收宿主真实存在的生命周期事件名**（上表 25 项）。其中 5 项
+> 词汇表**只收宿主真实存在的生命周期事件名**（上表 37 项）。其中 4 项
 > `@deepseek-ai/dsh-hook-protocol` 的行是该协议的**事件载荷类型**——它们确实
 > 是宿主真实存在的字符串，但**交付对象是仓外 hook 进程**（子进程 / webhook），
 > **不是 `ctx.on` 能收到的 cordis 事件**。给插件写 seam 时只能用 ctx 事件名：
 > 把 `turn/end` 这类载荷类型当订阅点写，会得到一个**永不触发的订阅**（grep 能过、
 > 探针必挂）——turn 收尾的真实订阅点是 `session/event` + `event.type` 过滤。
-> 其余 20 条（`tools/*` · `fs/*` · `agent/*` · `session/event`）都是真实派发点。
+> 其余 33 条（`tools/*` · `fs/*` · `agent/*` · `agent/inbox/*` · `subagent/*` ·
+> `approval/*` · `system-prompt/*` · `user-questions/*` · `goal/*` · `llm/*` ·
+> `session/*`）都是真实派发点。
+>
+> 🔴 **`session/created` 归属已订正**：实证是 `dsh-session` 的 `Scoped<Session>` 事件（announce 路径真派发，hook-protocol 的 invariant 也 `ctx.on` 它）⇒ 由 hook-protocol「仅载荷类型」改归 `dsh-session`，标为真实派发点。
 
 ## 2. DSH 侧 · 非 seam 的接入形态
 

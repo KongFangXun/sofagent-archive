@@ -20,7 +20,8 @@
 //   ④ 宿主副本版本 ≠ 仓内消费版本 → NOTE（并集对账；单看宿主会漏掉仓内新版本才有的
 //      事件——实测漏掉 agent/assistant-stream，靠人工复算才发现）
 //
-// 覆盖面：DSH §1 五族（宿主 profile 与仓内 node_modules **两面对账**）+ OpenClaw §3 插件
+// 覆盖面：DSH §1（五族按前缀匹配 + 六族与 agent/inbox、session/flush|disposed 按**声明形态**
+// 匹配；宿主 profile 与仓内 node_modules **两面对账**）+ OpenClaw §3 插件
 // hook union（.d.ts）+ OpenClaw §3b 内建 hook（HOOK.md 机制，权威源 = 宿主
 // docs/automation/hooks.md 的事件表——内建事件不进 PLUGIN_HOOK_NAMES union，只查
 // .d.ts 会漏掉整族）。
@@ -220,6 +221,52 @@ function dshFacts(base) {
       };
       walk(lib);
     }
+  }
+  // 家族外扩（2026-11-30）：subagent / approval / system-prompt / user-questions / goal /
+  // llm-stream 六族，加 `agent/inbox/*` 与 `session/flush`·`session/disposed`。
+  //
+  // 🔴 这六族**不能**沿用上面的前缀字符串匹配：同一个包里还散落大量**事件类型名与错误码**
+  // （`subagent/catalog` / `subagent/descriptor` / `approval/asked` / `llm/adapters-updated`
+  // / `goal/change` …），前缀匹配会把它们一并当成「可挂事件」，逼着词汇表登记非 seam 字符串
+  // ——正好违反 §0「不硬塞假 seam」。判据收紧为**显式事件声明**：行内形如
+  // `'<name>'(this: …` 且紧邻上文有 `@mode`，这才是插件能 `ctx.on` 的订阅点。
+  // 实测：前缀口径 26 个命中里只有 12 个带声明（其余是类型名）；两面对账同口径，口径不漂。
+  const DECL_FAMILIES = {
+    'dsh-subagent': ['subagent/'],
+    'dsh-user-approval': ['approval/'],
+    'dsh-system-prompt': ['system-prompt/'],
+    'dsh-user-questions': ['user-questions/'],
+    'dsh-goal': ['goal/'],
+    'dsh-llm': ['llm/'],
+    'dsh-agent': ['agent/inbox/'],
+    'dsh-session': ['session/flush', 'session/disposed'],
+  };
+  for (const [pkg, prefixes] of Object.entries(DECL_FAMILIES)) {
+    const lib = path.join(base, pkg, 'lib');
+    if (!fs.existsSync(lib)) continue;
+    const walkDecl = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) {
+          walkDecl(p);
+          continue;
+        }
+        if (!/\.(ts|js|mjs|cjs)$/.test(e.name)) continue;
+        const lines = fs.readFileSync(p, 'utf8').split('\n');
+        lines.forEach((line, i) => {
+          const m = line.match(/^\s*['"]([a-z][a-z0-9-]*\/[a-z0-9/-]+)['"]\(this:/);
+          if (!m) return;
+          if (!prefixes.some((pre) => m[1].startsWith(pre))) return;
+          for (let k = i; k >= Math.max(0, i - 18); k -= 1) {
+            if (/@mode\s+\w+/.test(lines[k])) {
+              found.push(m[1]);
+              return;
+            }
+          }
+        });
+      }
+    };
+    walkDecl(lib);
   }
   return { names: [...new Set(found)].sort(), exempt: [...exempt].sort() };
 }
