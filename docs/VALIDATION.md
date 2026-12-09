@@ -289,7 +289,15 @@ Loop 真正的瓶颈是 **Verifier**（定义什么是合格、何时算完成�
 「独立评估」是形容词，容易被自评冒用——把它落成两条可机械核对的规则，缺任一项即退化为自评：① **权限对等**——评估方可否取得与内部团队对等的访问（含事件窗口外记录、涉密员工访谈），而非仅看厂商备好的材料；② **发布权归属**——评估方能否单独公开发布结论、厂商不得否决，厂商删节权限于「预定义类别」并允许评估方公开质疑。
 
 > ⚠️ 该机制目前为厂商自述（Anthropic 宣布向 METR 开放员工级访问），**非第三方核验**。
-> 📖 来源：知识库消化与维护（2026-10-16 · 4 源：Anthropic 开放员工级访问 · Dario 政策长文 · Anthropic 交 METR 调查 · Hinton 等 22 人 RSI 论文）· [TechCrunch](https://techcrunch.com/2026/10/15/anthropic-is-letting-metr-researchers-look-under-the-hood-with-employee-level-access/)
+> 📖 来源：[TechCrunch《Anthropic is letting METR researchers look under the hood》(2026-10-15)](https://techcrunch.com/2026/10/15/anthropic-is-letting-metr-researchers-look-under-the-hood-with-employee-level-access/) · Anthropic 开放员工级访问 · Dario 政策长文 · Anthropic 交 METR 调查 · Hinton 等 22 人 RSI 论文
+
+### 评测的可及性先是授权问题，不是技术问题
+
+同一道闸在三个对象上依次落下：**采集权**（代码托管与 Copilot 相关条款把代码使用采集从 opt-in 改为 opt-out——默认参与、不吭声即同意）、**接入权**（API 条款规定 AI Agent 必须经指定 MCP 服务器访问，直连 REST 按 Standard 配额受限）、**评测权**（Stanford RegLab 分析近 100,000 份服务条款，1,500+ 份含「基准测试限制」条款，2019–2026 子样本占比增长约 70%，研究者可能因评测被起诉）。
+
+三条口径：① **技术可行 ≠ 授权可行**——能调用不等于能评、能公开对比；任何拿外部模型跑自有判据集的动作，除成本与配额，还多一道条款前置检查；② **入口由条款定义，审计面随之收缩**——条款写明唯一入口时，可观测性边界就画在那个入口上，按底层 API 能力假设审计覆盖率会高估；③ **评测资产的可复用性取决于是否被允许评**，不取决于数据集是否工程化。
+
+> 📖 来源：[Stanford HAI News《Stanford 研究发现基准测试限制条款增长约 70%》(2026-12-09)](https://aihot.news/items/ycl4uow5p8ffdmk355y87739a) · [Google Workspace MCP 条款变更（2026-11-24）](https://aihot.news/items/vboh9u5yjfjgj1ha6rl804tkh) · hugozhu.site〈GitHub 被丢掉的代码才是最值钱的资产〉(2026-09-11)
 
 ### FDE 职能的组织学验证：五常设岗位
 

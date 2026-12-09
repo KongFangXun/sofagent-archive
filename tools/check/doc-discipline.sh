@@ -148,8 +148,8 @@ ACTUAL=$(printf '%s\n' "$FILES" | while IFS= read -r f; do
   ND=$(printf '%s\n' "$BLK" | grep -vE '20[0-9][0-9][-/年]' | grep -c '' || true)
   [ "${NL:-0}" -gt 0 ] && printf '缺链接\t%s\t%s\n' "$f" "$NL"
   [ "${ND:-0}" -gt 0 ] && printf '缺日期\t%s\t%s\n' "$f" "$ND"
-done | sort)
-LEDGER_BODY=$(grep -vE '^[[:space:]]*(#|$)' "$LEDGER" | sort)
+done | LC_ALL=C sort)
+LEDGER_BODY=$(grep -vE '^[[:space:]]*(#|$)' "$LEDGER" | LC_ALL=C sort)
 if [ "$ACTUAL" = "$LEDGER_BODY" ]; then
   echo "  ✓ 实测 == 台账（$(printf '%s\n' "$ACTUAL" | grep -c '^缺链接') 个文件缺链接 / $(printf '%s\n' "$ACTUAL" | grep -c '^缺日期') 个文件缺日期）"
 else

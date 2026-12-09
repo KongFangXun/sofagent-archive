@@ -13,7 +13,7 @@
   "docs/PHILOSOPHY.md": 35497,
   "docs/ROADMAP.md": 19999,
   "docs/THANKS.md": 18009,
-  "docs/VALIDATION.md": 50846,
+  "docs/VALIDATION.md": 51614,
   "docs/WIKI.md": 24491,
   "FDE/GUIDE.md": 43776,
   "FDE/README.md": 5164,
@@ -206,6 +206,15 @@
         "delta": 98,
         "why": "「成本的两个杠杆是换模型 / 换档位」条就地升源为「三个杠杆」——第三处是换接口形态：同一批 52 项 Office 任务把浏览器操作换成代码工具，成本降到约 1/2–1/3 而分数高 2–3 分；工具定义改按需检索再砍 85% 以上。三源三域（成本杠杆原单源实测 / Artificial Analysis 基准 / Claude Code tool_search 工程实测），非新增段落而是同一条目的证据链补强。",
         "gate": "三闸当轮实测：① 口径无误——`[...text].length` 实读 50,846（基线 50,748，净 +98）；改后 `check-docs.sh` rc=0（A 8,032/8,042、A+B 18,802/18,808，行数零变化，无需动 LIMIT_A / LIMIT_TOTAL）② 同文档可移出项三层查证——(a) 句级：`接口形态` 在 VALIDATION 仅 L328「SKILL.md 是正在收敛的 Agent 接口形态」1 处，所指为技能文件形态而非成本杠杆，不构成重复；(b) 跨核心文档：`换实现方式` / `接口形态.*成本` / `成本.*接口形态` 在 ARCHITECTURE / DEVELOPMENT / PHILOSOPHY / SECURITY 全 0 命中，无第二份可承接；(c) 该行为有效判据内容（成本杠杆三问），非排版冗余，折行/删字会损语义 ⇒ 移出项实测 0 ③ 正当新增——授权轮落盘（负责人原话「可以的，没有问题。听你的建议去执行。」），且证据链 3 源 3 域，按 `_meta.rule`「确无可移出项 ⇒ 超标上调、不删内容」。**wall / cell**：新行 200 字符（< 300 wall 阈），VALIDATION wall 0 / cell 0 持平。**行数**：A 层 8,032 不变。（首写版 6 对加粗触 Face 13 D5-4「单行 ** >4 对」，压缩为 4 对后复跑通过）"
+      },
+      {
+        "date": "2026-12-09",
+        "doc": "docs/VALIDATION.md",
+        "from": 50846,
+        "to": 51614,
+        "delta": 768,
+        "why": "落「评测的可及性先是授权问题，不是技术问题」达标小节的正文与来源（三源三域：Stanford HAI 条款统计 / Google Workspace MCP 条款 / hugozhu opt-in→opt-out），并同段把 L292 来源行的任务名换成一手来源三要素（该改写净减字符）；净增来自新小节本身，属真净增非复写。",
+        "gate": "三闸当轮实测：① 口径无误——`[...text].length` 实读 51,614（基线 50,846，净 +768）；改后 check-docs.sh rc=0（A 8,040/8,050、A+B 18,810/18,816）② 同文档可移出项三层查证 = 0——(a) 句级：全文 ≥25 字句子重复 0 处；(b) 跨核心文档：整句相同仅 1 处且为 logo HTML 片段（非正文）；(c) 最长行：>300 字符行 0 条（最长 297）无墙式行可压，`条款`/`可及性`/`采集权` 在 ARCHITECTURE / PHILOSOPHY / DEVELOPMENT / SECURITY / HANDBOOK / LIMITATIONS 0 命中 ⇒ 无同轴重复段可归并、无第二份可归层文档可承接 ③ 正当新增——负责人交互场授权「需要排版的和建议优化的，都按照你的意见去执行掉」落 3/3 达标候选。"
       }
     ]
   },
