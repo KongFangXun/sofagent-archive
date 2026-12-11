@@ -115,10 +115,11 @@ function openclawFacts(dir) {
   const dist = path.join(dir, 'dist');
   const file = fs.readdirSync(dist).filter((f) => f.startsWith('hook-types-') && f.endsWith('.d.ts')).sort().pop();
   const t = fs.readFileSync(path.join(dist, file), 'utf8');
-  const union = [...(t.match(/declare const PLUGIN_HOOK_NAMES: readonly \[([\s\S]*?)\]/)?.[1] ?? '').matchAll(/"([a-z_]+)"/g)].map((m) => m[1]);
+  // 引号容错：宿主 .d.ts 若改单引号（prettier 配置变化），只用 `"..."` 会**静默得 0 union**（不报错、不漂移＝该侧全线失明）
+  const union = [...(t.match(/declare const PLUGIN_HOOK_NAMES: readonly \[([\s\S]*?)\]/)?.[1] ?? '').matchAll(/["']([a-z_]+)["']/g)].map((m) => m[1]);
   // 废弃名单：同一份 .d.ts 里的联合类型（`type DeprecatedPluginHookName = "a" | "b";`）最稳——
   // 运行时的 DEPRECATED_PLUGIN_HOOK_NAMES 是 Object.keys(DEPRECATED_PLUGIN_HOOKS)，在别的 chunk 里。
-  const deprecated = [...(t.match(/type DeprecatedPluginHookName = ([^;]+);/)?.[1] ?? '').matchAll(/"([a-z_]+)"/g)].map((m) => m[1]);
+  const deprecated = [...(t.match(/type DeprecatedPluginHookName = ([^;]+);/)?.[1] ?? '').matchAll(/["']([a-z_]+)["']/g)].map((m) => m[1]);
   return { file, union, deprecated };
 }
 
