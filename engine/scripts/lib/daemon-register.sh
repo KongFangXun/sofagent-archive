@@ -21,7 +21,7 @@ deploy_hook() {  # Step 6: 部署加载链 Hook（仅显式 --platform openclaw�
   # 构建产出 dist/handler.js + handler.ts（根目录副本，OpenClaw 声明式系统用）
   if [ ! -d "$HOOK_SRC_DIR" ] || [ ! -f "${HOOK_SRC_DIR}/HOOK.md" ]; then
     warn "找不到 hook 源文件（$HOOK_SRC_DIR/HOOK.md），跳过部署"
-    warn "  仓库结构异常？请从 https://github.com/KongFangXun/sofagent 重新拉取"; return 0; fi
+    warn "  仓库结构异常？请从 https://github.com/KongFangXun/sofagent-archive 重新拉取"; return 0; fi
   # 确保 handler.ts 已构建（开发模式下可能未 build）
   # 权威源关系：src/handler.ts 是权威源，根目录 handler.ts 是其部署副本
   # （OpenClaw 声明式系统读根副本）。缺失或与 src 不一致时以 src 为准覆盖，
