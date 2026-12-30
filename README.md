@@ -1,8 +1,8 @@
 # sofagent
 
-<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/banner.png" alt="sofagent" width="100%" /></p>
+> **已退役 · 归档仓**：冻结于 `v1.9.0`，仅安全修复；现行六仓见 [sofagent](https://github.com/KongFangXun/sofagent) 的 `FAMILY.md`。
 
-<!-- H1 与横幅分工：H1 是仓库名与语义锚点（供搜索引擎/无图环境/screen reader），横幅承载视觉 -->
+<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/banner.png" alt="sofagent" width="100%" /></p>
 
 <div align="center">
 
@@ -77,8 +77,6 @@ sofagent 不造 Agent——交付的是让任何 Agent 被管住的那一层（�
 > 💡 试用时提交消息请写 **≥6 字符**（如 `initial audit test`）——A19 质量规则（编号对照见 [SECURITY 规则清单](./SECURITY.md#28-条审计规则完整清单文档级-ssot)）对超短消息（`init`/`add`）判红属设计意图（防无意义提交信息），不是故障。
 
 **五分钟沙箱演示**（v1.5.1 已交付；沙箱隔离、真实文件零接触）：`npx -y -p sofagent sofagent audit demo`——一条命令跑完「沙箱构建 → 注入 → 故意违规 → 审计拦截 → 快照回滚 → HMAC 举证导出」五幕链路（`--speed fast` 为 60 秒版；产物落 `$SOFAGENT_DATA/demo`，不触碰被审仓库）。（demo 经 npm 通道提供；install.sh 安装态 CLI 暂无 demo 子命令）
-
-> 版本说明：v1.9.0 已发版（2026-11-12）；npm 可安装最新版 `@sofagent/audit@1.9.0`。
 
 ## 该不该装？
 
