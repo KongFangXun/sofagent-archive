@@ -261,7 +261,7 @@ function dshFacts(base) {
           for (let k = i; k >= Math.max(0, i - 18); k -= 1) {
             if (/@mode\s+\w+/.test(lines[k])) {
               found.push(m[1]);
-              return;
+              return; // loop-return-ok: forEach 回调内找到 @mode 即止
             }
           }
         });
