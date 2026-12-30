@@ -28,4 +28,4 @@ sofagent help           # 列出全部域
 
 ## 许可
 
-MIT © KongFangXun · 源码 [github.com/KongFangXun/sofagent](https://github.com/KongFangXun/sofagent)
+MIT © KongFangXun · 源码 [github.com/KongFangXun/sofagent-archive](https://github.com/KongFangXun/sofagent-archive)

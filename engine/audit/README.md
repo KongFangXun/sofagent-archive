@@ -283,7 +283,7 @@ historyRetentionDays: 90
 > ⚠️ **单包测试前提**：monorepo 未 build 时单包 `npm test` 可能因依赖 `dist/` 而失败。先在根目录 `npm run build --workspaces` 或按 [CONTRIBUTING](../../CONTRIBUTING.md) 流程操作。
 
 ```bash
-git clone https://github.com/KongFangXun/sofagent.git
+git clone https://github.com/KongFangXun/sofagent-archive.git
 cd engine/audit
 
 npm ci           # 安装依赖

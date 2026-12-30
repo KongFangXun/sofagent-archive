@@ -99,7 +99,7 @@ SOFAGENT_MCP_ROLES=audit sofagent mcp
 | `list_rules` | 规则清单（28 条——名称/分级/启用态） |
 | `audit_trail` | 审计链查询（HMAC 校验 + 时间窗过滤） |
 
-完整文档见主仓库：https://github.com/KongFangXun/sofagent
+完整文档见主仓库：https://github.com/KongFangXun/sofagent-archive
 
 ## License
 
