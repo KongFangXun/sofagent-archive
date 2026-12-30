@@ -2,16 +2,16 @@
 
 > **已退役 · 归档仓**：冻结于 `v1.9.0`，仅安全修复；现行六仓见 [sofagent](https://github.com/KongFangXun/sofagent) 的 `FAMILY.md`。
 
-<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/banner.png" alt="sofagent" width="100%" /></p>
+<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/banner.png" alt="sofagent" width="100%" /></p>
 
 <div align="center">
 
-[![Build](https://img.shields.io/github/actions/workflow/status/KongFangXun/sofagent/verify.yml?branch=main)](https://github.com/KongFangXun/sofagent/actions/workflows/verify.yml)
+[![Build](https://img.shields.io/github/actions/workflow/status/KongFangXun/sofagent-archive/verify.yml?branch=main)](https://github.com/KongFangXun/sofagent-archive/actions/workflows/verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen)](./LICENSE)
 [![Version](https://img.shields.io/badge/Version-v1.9.0-16B8F3)](./CHANGELOG.md)
 ![npm](https://img.shields.io/npm/v/sofagent)
 ![npm downloads](https://img.shields.io/npm/dw/%40sofagent%2Faudit)
-[![Stars](https://img.shields.io/github/stars/KongFangXun/sofagent?style=social)](https://star-history.com/#KongFangXun/sofagent&Date)
+[![Stars](https://img.shields.io/github/stars/KongFangXun/sofagent-archive?style=social)](https://star-history.com/#KongFangXun/sofagent-archive&Date)
 
 </div>
 
@@ -56,7 +56,7 @@
 sofagent 不造 Agent——交付的是让任何 Agent 被管住的那一层（管住强度按宿主分档：DSH/OpenClaw 硬注入可拦截，其余档位为建议性注入 + git hook 审计兜底——见〈多平台挂载〉档位表）。
 
 <p align="center">
-  <img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/audit-terminal.png" alt="sofagent audit 拦截 .env 提交" width="860" /><br/>
+  <img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/audit-terminal.png" alt="sofagent audit 拦截 .env 提交" width="860" /><br/>
   <sub>零配置审计实拍：一行命令审计最近一次 commit，密钥泄漏当场拦截（现为 sofagent audit）</sub>
 </p>
 
@@ -64,7 +64,7 @@ sofagent 不造 Agent——交付的是让任何 Agent 被管住的那一层（�
 <summary>🗺️ 系统架构总览（FDE Harness 五模块编制）</summary>
 
 <p align="center">
-  <img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/architecture-diagram.png" alt="sofagent 系统架构" width="860" /><br/>
+  <img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/architecture-diagram.png" alt="sofagent 系统架构" width="860" /><br/>
   <sub>约束 Agent 行为 · 审计每次变更 · 沉淀经验（五模块编制：治理模块 v1.5.0 已发版 · 执行模块 v1.5.4/v1.5.5 已发版；完整交互版见 <a href="./docs/ARCHITECTURE.md">ARCHITECTURE</a>）</sub>
 </p>
 
@@ -150,7 +150,7 @@ sofagent 不造 Agent——交付的是让任何 Agent 被管住的那一层（�
 >
 > 两个阶段的合成效果——「从 FDE 到 FDEing」——见〈核心特性〉首段理念主线（万物皆可 FDEing）。
 
-<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/arch-layers.svg" alt="sofagent 三层定位：模型层 → FDE Harness 层 → Agent 层" width="85%" /></p>
+<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/arch-layers.svg" alt="sofagent 三层定位：模型层 → FDE Harness 层 → Agent 层" width="85%" /></p>
 
 **为什么是 FDE Harness**
 
@@ -250,7 +250,7 @@ $ npx -y -p sofagent sofagent audit
 **完整安装**（Node.js ≥ 18，先下载审查再执行）——**装在企业跑 AI 节点的设备上**：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/KongFangXun/sofagent/refs/tags/v1.9.0/bootstrap.sh -o bootstrap.sh
+curl -fsSL https://raw.githubusercontent.com/KongFangXun/sofagent-archive/refs/tags/v1.9.0/bootstrap.sh -o bootstrap.sh
 less bootstrap.sh          # 先看一眼脚本内容，确认安全
 bash bootstrap.sh && rm bootstrap.sh
 ```
@@ -279,7 +279,7 @@ sofagent audit --doctor    # 验证环境（可选）
 
 ## 使用
 
-<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/dashboard.png" alt="sofagent Dashboard 驾驶舱" width="100%" /><br/><sub>Dashboard 驾驶舱（单文件 HTML · 示例数据）：规则通过率、审计任务、违规趋势——AI 在干什么，一眼看清。<br>（界面演进见 CHANGELOG，实际以安装态为准）</sub></p>
+<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/dashboard.png" alt="sofagent Dashboard 驾驶舱" width="100%" /><br/><sub>Dashboard 驾驶舱（单文件 HTML · 示例数据）：规则通过率、审计任务、违规趋势——AI 在干什么，一眼看清。<br>（界面演进见 CHANGELOG，实际以安装态为准）</sub></p>
 
 > 📊 **Dashboard 有三个入口，各归各位**：
 >
@@ -293,7 +293,7 @@ sofagent audit --doctor    # 验证环境（可选）
 
 > 👁️ **Agent 视角**：装完 hook 后每次 commit 触发审计——PASS 输出简短回声后放行（自动快照），违规直接打进终端输出并按配置推送 Webhook / IM，Agent 侧无独立图形界面（详见 [PHILOSOPHY §二](./docs/PHILOSOPHY.md#系统暴露的能力agent-视角)）。
 
-<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/usage-path.svg" alt="使用路径：试用 → 团队 → 企业 → 自运转" width="85%" /></p>
+<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/usage-path.svg" alt="使用路径：试用 → 团队 → 企业 → 自运转" width="85%" /></p>
 
 | 入口 | 做什么 | 装在哪 | 花多久 |
 |---|---|---|---|
@@ -337,7 +337,7 @@ npx -y -p sofagent sofagent audit --ruleset security   # 加载安全规则集
 **Featured in**（社区收录 · 14 项已收录）：
 
 [![Awesome AI Agents](https://img.shields.io/badge/Awesome_AI_Agents-featured-2ea44f)](https://github.com/NipunaRanasinghe/awesome-ai-agents)
-[![Glama](https://img.shields.io/badge/Glama-indexed-4A90D9)](https://glama.ai/mcp/servers/KongFangXun/sofagent)
+[![Glama](https://img.shields.io/badge/Glama-indexed-4A90D9)](https://glama.ai/mcp/servers/KongFangXun/sofagent-archive)
 [![awesome-dsh-plugin](https://img.shields.io/badge/awesome--dsh--plugin-listed-brightgreen)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 [![awesome-ai-agents (Jenqyang)](https://img.shields.io/badge/awesome--ai--agents-listed-brightgreen)](https://github.com/Jenqyang/Awesome-AI-Agents)
 [![dsh-plugin-radar](https://img.shields.io/badge/dsh--plugin--radar-listed-brightgreen)](https://github.com/AdamPlatin123/dsh-plugin-radar/blob/main/PLUGINS.md)
@@ -350,15 +350,6 @@ npx -y -p sofagent sofagent audit --ruleset security   # 加载安全规则集
 [![awesome-auditable-ai](https://img.shields.io/badge/awesome--auditable--ai-listed-brightgreen)](https://github.com/yzhao062/awesome-auditable-ai)
 [![loop-engineering](https://img.shields.io/badge/loop--engineering-listed-brightgreen)](https://github.com/cobusgreyling/loop-engineering/blob/main/docs/adopters.md)
 [![awesome-harness-engineering (walkinglabs)](https://img.shields.io/badge/awesome--harness--engineering%20%28walkinglabs%29-listed-brightgreen)](https://github.com/walkinglabs/awesome-harness-engineering)
-
-**收录申请中（PR open）**：
-[![awesome-harness-engineering (ai-boost)](https://img.shields.io/badge/awesome--harness--engineering%20%28ai--boost%29-PR%20open-orange)](https://github.com/ai-boost/awesome-harness-engineering/pull/227)
-[![awesome-ai-agents (e2b)](https://img.shields.io/badge/awesome--ai--agents%20%28e2b%29-PR%20open-orange)](https://github.com/e2b-dev/awesome-ai-agents/pull/1471)
-
-**仓库内两大目录的语义归属**：
-
-- `SKILL/`——给 Agent 读的行为约束文件系统（SKILL.md 主入口 / harness/ 约束层 / agents/ Sub Agent），新 Skill 放这里
-- `FORGE/`——自迭代工具链（内部工具，外部用户可忽略），产物落 `~/.sofagent/data/forge-runs/`
 
 **上游与插件入口**：DSH 上游 <https://github.com/deepseek-ai/deepseek-harness> · Cordis 运行时 <https://github.com/cordiverse/cordis> · 8 款 `cordis-plugin-sofagent*` 源码 [engine/dsh-plugins/](./engine/dsh-plugins/)
 
@@ -374,11 +365,28 @@ npx -y -p sofagent sofagent audit --ruleset security   # 加载安全规则集
 
 > 🧪 **工程可信度**（当前口径）：7014 测试 / 14 包（`tools/check/test-count.sh` 实测口径）+ 12 插件（8 DSH + 4 OpenClaw）· 28 条审计规则 · fresh-eyes 独立审查（见 [review-system](./docs/guides/review-system.md)）。
 > **包数口径**（消歧）：主读数口径 = 14 包（test-count.sh 实测；下述两口径为集合定义）——workspace 29 = 13 模块包 + `engine/corpus`（`@sofagent/rsi-corpus` 语料管道，版本线独立）+ load-chain + dsh-plugin-kit + umbrella + 8 DSH 插件 + 4 OpenClaw 插件（见 [WIKI §六](./docs/WIKI.md#六当前状态)）；**测试计数口径** = 13 模块包（含 test script 的 workspace 全量实测 27 个——活读数见 `tools/check/test-count.sh` 头注的口径说明，插件与工具包不计）——非同一集合。
-> 测试数二口径：**发版时点值**（各版本 `4805→4903` 增量账）与**当前实测值**（上方行）；权威值以 `tools/check/check-test-count.sh` 实跑为准；性能数据为单机参考值。
+
+### 退役目录清单（只声明、不迁移、不物理复制）
+
+| 老仓目录 | 新家族归属（仅声明，不物理复制） |
+|---|---|
+| `FDE/` | `sofagent-fdeing` |
+| `FORGE/` | `sofagent-ratchet` |
+| `SKILL/` | 六仓 `skill/` |
+| `playbook/` | `fdeing`/`ratchet` handbook 与各仓 `AGENTS.md` |
+| `engine/` | 主仓 `apps/*` + `s1a`/`seal` `src` + `s1m` `tools` + 各仓 `plugin` |
+| `docs/` | 各仓 handbook / README / changelog |
+| `tools/` | 各仓 `tools`/`scripts` + 容器 STANDARD |
+| `standards/` | 容器 STANDARD |
+| `datasets/` | `sofagent-s1m` |
+
+整仓归档为 `sofagent-archive`，冻结于 `v1.9.0`，仅安全修复；29 个 npm 包只 deprecate 不迁不重发。
+
+六仓导航预留：新仓建立后补链接，现行命名正本见新主仓 `FAMILY.md`。
 
 ---
 
 <p align="center">
   欢迎提 Issue 和 PR，尤其较真的那种 · <a href="./CONTRIBUTING.md">贡献指南</a> · <a href="./docs/THANKS.md">致谢</a><br/>
-  <sub>MIT License © <a href="https://github.com/KongFangXun/sofagent">孔放勋</a> · <a href="https://github.com/KongFangXun/sofagent">⭐ 如果 sofagent 帮到你，Star 一下让更多人看到</a></sub>
+  <sub>MIT License © <a href="https://github.com/KongFangXun/sofagent-archive">孔放勋</a> · <a href="https://github.com/KongFangXun/sofagent-archive">⭐ 如果 sofagent 帮到你，Star 一下让更多人看到</a></sub>
 </p>

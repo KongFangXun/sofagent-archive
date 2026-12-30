@@ -1,19 +1,21 @@
 # sofagent
 
+> **Retired · Archive repo**: frozen at `v1.9.0`, security fixes only; the current six-repo family is specified in `FAMILY.md` of the new main repo [sofagent](https://github.com/KongFangXun/sofagent).
+
 <p align="center">
- <img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/banner.png" alt="sofagent — FDE Harness: commit-time audit for AI coding agents" width="100%" />
+ <img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/banner.png" alt="sofagent — FDE Harness: commit-time audit for AI coding agents" width="100%" />
 </p>
 
 <!-- H1 & banner split: the H1 is the repo name and semantic anchor (search engines / no-image environments / screen readers); the banner carries the visuals -->
 
 <div align="center">
 
-[![Build](https://img.shields.io/github/actions/workflow/status/KongFangXun/sofagent/verify.yml?branch=main)](https://github.com/KongFangXun/sofagent/actions/workflows/verify.yml)
+[![Build](https://img.shields.io/github/actions/workflow/status/KongFangXun/sofagent-archive/verify.yml?branch=main)](https://github.com/KongFangXun/sofagent-archive/actions/workflows/verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen)](./LICENSE)
 [![Version](https://img.shields.io/badge/Version-v1.9.0-16B8F3)](./CHANGELOG.md)
 ![npm](https://img.shields.io/npm/v/sofagent)
 ![npm downloads](https://img.shields.io/npm/dw/%40sofagent%2Faudit)
-[![Stars](https://img.shields.io/github/stars/KongFangXun/sofagent?style=social)](https://star-history.com/#KongFangXun/sofagent&Date)
+[![Stars](https://img.shields.io/github/stars/KongFangXun/sofagent-archive?style=social)](https://star-history.com/#KongFangXun/sofagent-archive&Date)
 
 </div>
 
@@ -57,7 +59,7 @@ Five Harness capabilities (inject · audit · rollback · distill · evolve), fi
 sofagent doesn't build the Agent—it delivers the layer that keeps any Agent governed.
 
 <p align="center">
- <img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/audit-terminal.png" alt="sofagent audit blocks a .env commit" width="860" /><br/>
+ <img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/audit-terminal.png" alt="sofagent audit blocks a .env commit" width="860" /><br/>
  <sub>Zero-config audit in action: one command audits the latest commit; leaked secrets get blocked on the spot (screenshot taken before the single-entry consolidation; the command is now sofagent audit)</sub>
 </p>
 
@@ -65,7 +67,7 @@ sofagent doesn't build the Agent—it delivers the layer that keeps any Agent go
 <summary>🗺️ System architecture overview (FDE Harness five-module structure)</summary>
 
 <p align="center">
- <img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/architecture-diagram.png" alt="sofagent architecture: host Agent enters the FDE Harness constraint layer via MCP Server; orchestration / audit / post-training /
+ <img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/architecture-diagram.png" alt="sofagent architecture: host Agent enters the FDE Harness constraint layer via MCP Server; orchestration / audit / post-training /
 governance / execution modules" width="860" /><br/>
  <sub>Constrain Agent behavior · Audit every change · Distill experience (five-module structure: governance module released in v1.5.0 · execution module released in v1.5.4/v1.5.5; full interactive
 version in <a href="./docs/ARCHITECTURE.md">ARCHITECTURE</a>)</sub>
@@ -168,7 +170,7 @@ together by the deliverables handed over in between**:
 >
 > **From FDE to FDEing—everything can be FDEing**: the combined effect of the two stages—see the opening of "Core Features" above (everything can be FDEing).
 
-<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/arch-layers-en.svg" alt="sofagent three-layer positioning: model layer → FDE Harness layer → Agent layer" width="85%" /></p>
+<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/arch-layers-en.svg" alt="sofagent three-layer positioning: model layer → FDE Harness layer → Agent layer" width="85%" /></p>
 
 **Why the FDE Harness**
 
@@ -296,7 +298,7 @@ screenshot above shows the sibling A1 scenario (.env sensitive-file commit block
 **Full install** (Node.js ≥ 18, download and review before running)—**installed on the enterprise devices running the AI nodes**:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/KongFangXun/sofagent/refs/tags/v1.9.0/bootstrap.sh -o bootstrap.sh
+curl -fsSL https://raw.githubusercontent.com/KongFangXun/sofagent-archive/refs/tags/v1.9.0/bootstrap.sh -o bootstrap.sh
 less bootstrap.sh     # review the script first
 , bootstrap.sh && rm bootstrap.sh
 ```
@@ -331,7 +333,7 @@ Enterprise users who just want the FDE methodology for mapping business workflow
 
 ## Usage
 
-<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/dashboard.png" alt="sofagent Dashboard cockpit" width="100%" /><br/><sub>Dashboard cockpit (single-file HTML · sample data): rule pass
+<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/dashboard.png" alt="sofagent Dashboard cockpit" width="100%" /><br/><sub>Dashboard cockpit (single-file HTML · sample data): rule pass
 rate, audit tasks, violation trends—see at a glance what the AI is doing.<br>(See CHANGELOG for UI evolution;
 the installed UI is the source of truth.)</sub></p>
 
@@ -349,7 +351,7 @@ the installed UI is the source of truth.)</sub></p>
 > 👁️ **Agent's view**: with hooks installed, every commit triggers an audit—PASS prints a short echo then passes (auto-snapshot), violations are printed directly into the terminal output and pushed via Webhook / IM per config; there's no separate GUI on the Agent side (see [PHILOSOPHY
 >§2](./docs/PHILOSOPHY.md#%E7%B3%BB%E7%BB%9F%E6%9A%B4%E9%9C%B2%E7%9A%84%E8%83%BD%E5%8A%9Bagent-%E8%A7%86%E8%A7%92)).
 
-<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/usage-path-en.svg" alt="Usage path: trial → team → enterprise → self-running" width="85%" /></p>
+<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/usage-path-en.svg" alt="Usage path: trial → team → enterprise → self-running" width="85%" /></p>
 
 | Entry | What it does | Where installed | Time needed |
 |---|---|---|---|
@@ -397,7 +399,7 @@ npx -y -p sofagent sofagent audit --ruleset security  # load the security rulese
 
 **Featured in** (14 listings):
 [![Awesome AI Agents](https://img.shields.io/badge/Awesome_AI_Agents-featured-2ea44f)](https://github.com/NipunaRanasinghe/awesome-ai-agents)
-[![Glama](https://img.shields.io/badge/Glama-indexed-4A90D9)](https://glama.ai/mcp/servers/KongFangXun/sofagent)
+[![Glama](https://img.shields.io/badge/Glama-indexed-4A90D9)](https://glama.ai/mcp/servers/KongFangXun/sofagent-archive)
 [![awesome-dsh-plugin](https://img.shields.io/badge/awesome--dsh--plugin-listed-brightgreen)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 [![awesome-ai-agents (Jenqyang)](https://img.shields.io/badge/awesome--ai--agents-listed-brightgreen)](https://github.com/Jenqyang/Awesome-AI-Agents)
 [![dsh-plugin-radar](https://img.shields.io/badge/dsh--plugin--radar-listed-brightgreen)](https://github.com/AdamPlatin123/dsh-plugin-radar/blob/main/PLUGINS.md)
@@ -410,15 +412,6 @@ npx -y -p sofagent sofagent audit --ruleset security  # load the security rulese
 [![awesome-auditable-ai](https://img.shields.io/badge/awesome--auditable--ai-listed-brightgreen)](https://github.com/yzhao062/awesome-auditable-ai)
 [![loop-engineering](https://img.shields.io/badge/loop--engineering-listed-brightgreen)](https://github.com/cobusgreyling/loop-engineering/blob/main/docs/adopters.md)
 [![awesome-harness-engineering (walkinglabs)](https://img.shields.io/badge/awesome--harness--engineering%20%28walkinglabs%29-listed-brightgreen)](https://github.com/walkinglabs/awesome-harness-engineering)
-
-**Pending submissions (PR open)**:
-[![awesome-harness-engineering (ai-boost)](https://img.shields.io/badge/awesome--harness--engineering%20%28ai--boost%29-PR%20open-orange)](https://github.com/ai-boost/awesome-harness-engineering/pull/227)
-[![awesome-ai-agents (e2b)](https://img.shields.io/badge/awesome--ai--agents%20%28e2b%29-PR%20open-orange)](https://github.com/e2b-dev/awesome-ai-agents/pull/1471)
-
-**Semantic ownership of the two top-level directories**:
-
-- `SKILL/`—the behavior-constraint file system Agents read (SKILL.md main entry / harness/ constraint layer / agents/ sub-agents); new Skills go here
-- `FORGE/`—the self-iteration toolchain (internal tooling, external users can ignore it); artifacts land in `~/.sofagent/data/forge-runs/`
 
 **Upstream & plugin entries**:
 
@@ -443,10 +436,14 @@ npx -y -p sofagent sofagent audit --ruleset security  # load the security rulese
 >`tools/check/check-test-count.sh` reports (`test-count.sh` produces the SSOT count, `check-test-count.sh` verifies doc-claimed figures for consistency)—counting standard in [WIKI package-count definition](./docs/WIKI.md#六当前状态). Review-environment notes in
 >[docs/guides/review-system.md](./docs/guides/review-system.md); performance figures are single-machine reference values.
 
+### Six-repo navigation (reserved)
+
+Links to the six repositories will be added after they go live; the authoritative naming is in `FAMILY.md` of the new main repo.
+
 ---
 
 <p align="center">
  Issues and PRs welcome, especially the nitpicky kind · <a href="./CONTRIBUTING.md">Contributing</a> · <a href="./docs/THANKS.md">Thanks</a><br/>
- <sub>MIT License © <a href="https://github.com/KongFangXun/sofagent">Kong Fangxun</a> · <a href="https://github.com/KongFangXun/sofagent">⭐ If sofagent helps you, star it and help more
+ <sub>MIT License © <a href="https://github.com/KongFangXun/sofagent-archive">Kong Fangxun</a> · <a href="https://github.com/KongFangXun/sofagent-archive">⭐ If sofagent helps you, star it and help more
 people find it</a></sub>
 </p>

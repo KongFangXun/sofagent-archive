@@ -1,6 +1,6 @@
 # 安全策略
 
-<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/sofagent.png" alt="sofagent" width="96" /></p>
+<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/sofagent.png" alt="sofagent" width="96" /></p>
 
 > v1.9.0 · 2026-11-12（GMT+8）· ✅ 已发版（[CHANGELOG](./CHANGELOG.md)）· 孔放勋
 >
@@ -844,7 +844,7 @@ grep -i "api_key\|apikey\|sk-" runs/*/usage.jsonl   # 应无结果
 
 如发现安全漏洞，请通过以下方式**私下**报告（不要在公开 Issue 中披露）：
 
-1. **GitHub Security Advisory**（推荐主通道）：[提交私有报告](https://github.com/KongFangXun/sofagent/security/advisories/new)
+1. **GitHub Security Advisory**（推荐主通道）：[提交私有报告](https://github.com/KongFangXun/sofagent-archive/security/advisories/new)
 2. **响应时间**：我们承诺在 72 小时内确认收到报告，7 天内提供初步评估。
 
 > 📌 漏洞报告仅走 GitHub Security Advisory 单通道（v1.3.6 fresh-eyes 修正：此前列出的 noreply 邮箱无法收信，不能作为安全渠道）。
@@ -865,7 +865,7 @@ grep -i "api_key\|apikey\|sk-" runs/*/usage.jsonl   # 应无结果
 |---|---|
 | 支持区间 | 仅最新 minor 线（当前 `v1.7.x`——以根 package.json version 为准）获得安全修复；更早版本不承诺安全回填（阿尔法施工期口径——见 [ROADMAP](./docs/ROADMAP.md) 版本阶段说明） |
 | 补丁发布 | 高危问题优先发补丁版本（同 minor 内 patch 位）；修复内容记入 [CHANGELOG](./CHANGELOG.md) 对应版本条目 |
-| 报告响应 | 见上「响应承诺」节（72 小时确认 / 7 天初步评估） |
+| 报告响应 | 见上「响应承诺」节 |
 | 预披露 | 修复发布后公开 advisory（报告人同意时致谢；默认匿名） |
 
 ## 免责声明

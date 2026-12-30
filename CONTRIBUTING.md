@@ -1,6 +1,8 @@
 # 贡献指南
 
-<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent@main/docs/assets/sofagent.png" alt="sofagent" width="96" /></p>
+> **已退役 · 归档仓**：冻结于 `v1.9.0`，仅安全修复；现行六仓命名正本见新主仓 `FAMILY.md`。
+
+<p align="center"><img src="https://gcore.jsdelivr.net/gh/KongFangXun/sofagent-archive@main/docs/assets/sofagent.png" alt="sofagent" width="96" /></p>
 
 > v1.9.0 · 2026-11-12（GMT+8）· ✅ 已发版 · 孔放勋
 
@@ -64,8 +66,8 @@
 
 | 你想... | 怎么做 |
 |---|---|
-| 报 Bug / 提想法 | → [开 Issue](https://github.com/KongFangXun/sofagent/issues/new/choose) |
-| 不知道怎么用 | → [Discussions 去问](https://github.com/KongFangXun/sofagent/discussions) |
+| 报 Bug / 提想法 | → [开 Issue](https://github.com/KongFangXun/sofagent-archive/issues/new/choose) |
+| 不知道怎么用 | → [Discussions 去问](https://github.com/KongFangXun/sofagent-archive/discussions) |
 | 不知道怎么测 | → 看 [testing.md](./docs/guides/testing.md) 的 9 个标准化用例 |
 | 想直接改代码 | → 看下面「贡献者 10 分钟速览」 |
 | 想理解概念 | → 看 [ARCHITECTURE.md](./docs/ARCHITECTURE.md) |
@@ -202,7 +204,7 @@ git config user.name && git config user.email   # 期望：KongFangXun / 与 Git
 ## 开发环境 + 发版
 
 ```bash
-git clone https://github.com/KongFangXun/sofagent.git
+git clone https://github.com/KongFangXun/sofagent-archive.git
 cd sofagent && bash install.sh && bash engine/scripts/verify.sh
 ```
 
@@ -260,17 +262,6 @@ git worktree add ../sofagent-<用途> -b <分支名或 --detach>
 > 📌 **同族的既定先例**：`plugin` 小写（通用名词）、`MCP`/`CLI`/`FDE`/`Agent` 大写（专有名词/缩写）——`Skill` 归入「大写」一侧，判据是「它指 sofagent 的一个具体产品实体，不是一个泛化的英文名词」。**改大小写时务必排除路径 / 包名 / 锚点**（改了会断链或失配门禁正则）。
 
 
-## 目前最需要的帮助
-
-| 优先级 | 需要什么 | 你能得到什么 |
-|---|---|---|
-| 🔴 | **真实使用数据** | 在 docs/evidence/evidence.md 留名 |
-| 🟡 | **跨平台测试** | Codex / Hermes / Claude Code 运行报告 |
-| 🟡 | **英文翻译** | Handbook 目前只有中文 |
-
-> 你不需要会写代码。跑一周 sofagent，回来告诉我们发生了什么——不管好坏。
-
-
 ## Seeking Co-maintainers
 
 sofagent 当前维护者为孔放勋一人。不设申请制——贡献自然累积，作者主动邀请：
@@ -307,8 +298,10 @@ sofagent 当前维护者为孔放勋一人。不设申请制——贡献自然�
 
 ## 成为维护者
 
-**早期接触**：满足以下至少 2 条早期信号，可先开 [Discussion](https://github.com/KongFangXun/sofagent/discussions) 与维护者聊聊方向（正式标准见〈Seeking Co-maintainers〉）——早期接触不算正式申请：
+**早期接触**：满足以下至少 2 条早期信号，可先开 [Discussion](https://github.com/KongFangXun/sofagent-archive/discussions) 与维护者聊聊方向（正式标准见〈Seeking Co-maintainers〉）——早期接触不算正式申请：
 
 - 提交过 3+ 个被合并的 PR
 - 熟悉 bash 兼容性 / OpenClaw hook / 安全审计 / 英文文档 中至少一个领域
 - 能独立 review 他人的 PR
+
+> 六仓导航预留：新仓建立后补链接，现行命名正本见新主仓 `FAMILY.md`。
