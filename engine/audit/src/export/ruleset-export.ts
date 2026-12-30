@@ -50,7 +50,7 @@ export const DEFAULT_RULESET_NAME = 'sofagent';
 
 /** 导出物顶层元信息（ruleset.version 语义见文件头「版本与指纹」） */
 export const RULESET_AUTHOR = 'sofagent';
-export const RULESET_HOMEPAGE = 'https://github.com/KongFangXun/sofagent';
+export const RULESET_HOMEPAGE = 'https://github.com/KongFangXun/sofagent-archive';
 
 /** 指纹算法标注（有 HMAC 密钥 / 无密钥降级） */
 export type FingerprintAlgo = 'hmac-sha256' | 'sha256';
