@@ -1,5 +1,7 @@
 # sofagent Development
 
+> **已归档**：本仓冻结于 v1.9.0，路线图与开发指南仅作历史记录，不再更新、不再接收 PR。
+
 <p align="center"><img src="assets/sofagent.png" alt="sofagent" width="96" /></p>
 
 > v1.9.0 · 2026-11-12（GMT+8）· ✅ 已发版 · 孔放勋
@@ -556,14 +558,13 @@ v1.0.7 预装了两个内置 Agent，v1.0.8 将它们升级为**基础设施 Age
 
 ### 发版前数字核实（v1.0 起强制执行）
 
-在 CHANGELOG 写版本条目之前，跑以下 6 步：
+在 CHANGELOG 写版本条目之前，跑以下 5 步：
 
 1. `./tools/check/check-version.sh`——把输出的「N 项」数字抄进 CHANGELOG，确认无 FAIL
 2. `bash engine/scripts/verify.sh --quiet`——确认输出数字与文档中引用一致
 3. `cd engine/audit && npm test 2>&1 | grep "Tests"`——确认通过数
 4. `wc -m SKILL/SKILL.md SKILL/harness/fde-template.md`——确认 Skill 字数旁注准确
 5. 全文件类型术语扫描：`grep -rn "纪律层\|纪律底座\|工具箱\|FDE 工程师\|部署底座\|AI 控制节点" --include="*.md" --include="*.sh" --include="*.ps1" . | grep -v docs/changelog/ | grep -v docs/evidence/`（其中「FDE 工程师」是禁用词——FDE 的 E 已经是 Engineer，不叠叫）
-6. `./tools/check/check-version.sh > /dev/null 2>&1; echo $?`——必须为 0
 
 **铁律**：不是跑完看绿色就过。把实际输出数字逐字抄进 CHANGELOG。
 

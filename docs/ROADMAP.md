@@ -1,5 +1,7 @@
 # 路线图 · Roadmap
 
+> **已归档**：本仓冻结于 v1.9.0，路线图与开发指南仅作历史记录，不再更新、不再接收 PR。
+
 <p align="center"><img src="assets/sofagent.png" alt="sofagent" width="96" /></p>
 
 > v1.9.0 · 2026-11-12（GMT+8）· ✅ 已发版 · 孔放勋 · 判定底座 · 阶段四（消费与收口）。完整历史见 [CHANGELOG](../CHANGELOG.md)。
@@ -230,12 +232,11 @@ sofagent 的定位正卡在这个转折点上：审计模块（治理侧）+ Ont
 
 | 你能做的事 | 时间 | 说明 |
 |---|---|---|
-| 跨平台测试 | 30 min | 你有 Codex / Hermes / Claude Code？装一下告诉我们 |
+| 跨平台测试 | 30 min | 装一下告诉我们 |
 | 补充 FAQ | 20 min | 你踩了什么坑？直接改 [HANDBOOK](./HANDBOOK.md) 的「排查与自定义」节 |
 | 文档翻译 | 1-2 h | 英文翻译对社区意义巨大 |
 | 第三方证据 | 1 周 | 装完用一周，填 [docs/evidence/evidence.md](./evidence/evidence.md) |
 | 安全审计 | 不限 | 给 SECURITY.md 较真 |
-| 企业场景反馈 | 30 min | 你们团队怎么用 Agent？直接开 Issue |
 
 > [CONTRIBUTING.md](../CONTRIBUTING.md)
 
