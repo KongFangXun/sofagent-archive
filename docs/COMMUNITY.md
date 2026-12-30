@@ -13,9 +13,7 @@
 
 👤 sofagent 是单人项目。代码来自模型间 Loop 实验（多 session 内互改互审，工程模型 + 审查模型），作者做产品决策和终审。详见 [致谢](./THANKS.md#生成伙伴)。
 
-> 这个项目的迭代速度本身就是产品主张的证据——AI Loop 模式下，10 天 17 版本是正常节奏，不是不稳定信号。
-
-**[![GitHub stars](https://img.shields.io/github/stars/KongFangXun/sofagent?style=flat)](https://github.com/KongFangXun/sofagent)**
+**[![GitHub stars](https://img.shields.io/github/stars/KongFangXun/sofagent-archive?style=flat)](https://github.com/KongFangXun/sofagent-archive)**
 
 ## 🪜 贡献者阶梯
 
@@ -50,7 +48,7 @@ sofagent 的约束效果的增量数据需要独立验证，不能只靠作者�
 1. 克隆 sofagent-test-suite（`https://github.com/cedric123123/sofagent-test-suite` · baseline `56160e1`；⚠️ 该第三方仓库已不可达——用你自己的仓库构造同款任务即可）
 2. 跑 Task 1（camelCase → snake_case）——A 裸 Agent vs B sofagent 约束
 3. 手动评分：变量名误伤率（改了几个不该改的变量名 / 总变量数）
-4. 把结果发到 [GitHub Discussions](https://github.com/KongFangXun/sofagent/discussions)
+4. 把结果发到 [GitHub Discussions](https://github.com/KongFangXun/sofagent-archive/discussions)
 
 > 你的复现数据（无论正反）都有价值。数据和作者的结论不一致？更好——说明有值得调查的差异。
 
@@ -72,5 +70,5 @@ sofagent 的约束效果的增量数据需要独立验证，不能只靠作者�
 
 ## 联系方式
 
-- GitHub Issues：[KongFangXun/sofagent/issues](https://github.com/KongFangXun/sofagent/issues)
+- GitHub Issues：[KongFangXun/sofagent-archive/issues](https://github.com/KongFangXun/sofagent-archive/issues)
 - ✍️ 作者：孔放勋

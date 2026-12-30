@@ -267,7 +267,7 @@ sofagent 跑在单个 Agent 里——没有 agent-to-agent 通信，没有多实
 
 ### 官网 `sofagent.ai` 安装命令断链 + 发版期不可达（待站方）
 
-站源码不在本仓、门禁不可覆盖；两件：① 安装命令 `bash FDE/fde-install.sh` 指向的脚本已于 v1.2.0 退役（c379cc5ae），照官网操作 file not found；② 发版期 HTTPS 连接超时（DNS 正常）。处置：官网安装命令改 `curl -fsSL https://raw.githubusercontent.com/KongFangXun/sofagent/refs/tags/v1.9.0/install.sh | bash`；可达性待站方核查。
+站源码不在本仓、门禁不可覆盖；两件：① 安装命令 `bash FDE/fde-install.sh` 指向的脚本已于 v1.2.0 退役（c379cc5ae），照官网操作 file not found；② 发版期 HTTPS 连接超时（DNS 正常）。处置：官网安装命令改 `curl -fsSL https://raw.githubusercontent.com/KongFangXun/sofagent-archive/main/install.sh | bash`；可达性待站方核查。
 
 ## 三、安全与信任模型局限
 

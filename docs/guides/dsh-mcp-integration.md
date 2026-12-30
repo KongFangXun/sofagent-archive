@@ -47,6 +47,6 @@ DSH（DeepSeek Harness）有两条接入路径：① **本文档**——用官�
 ## 验证状态
 
 > ⚠️ **本节配置示例的验证口径**：字段结构已对照 `@deepseek-ai/dsh-mcp-client@0.1.0-rc.6` 的类型定义与官方 README 核对（2026-08-15），但**尚未经 DSH 真实连接端到端验证**——DSH 本体处于 developer preview（rc），安装面与 profile 结构仍在变动。验证口径：以 MCP Inspector（`npx @modelcontextprotocol/inspector`）做 stdio 通道等价冒烟（工具可见 + 只读 tool 调用 + 破坏性 tool 未确认时挂起）；
->DSH 直连验证待 DSH 正式版后补做。若你基于本节配置实操遇到字段不匹配，请以 DSH 报错信息与官方文档为准并[提 issue](https://github.com/KongFangXun/sofagent/issues)反馈。
+>DSH 直连验证待 DSH 正式版后补做。若你基于本节配置实操遇到字段不匹配，请以 DSH 报错信息与官方文档为准并[提 issue](https://github.com/KongFangXun/sofagent-archive/issues)反馈。
 
 ---

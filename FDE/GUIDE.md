@@ -983,7 +983,7 @@ AI 节点跑起来后，自动生成这些文件：
 | EXECUTE | v1.2.8-v1.2.9 | dag-runner node-executor + HITL interrupt + 审计集成 + 异常兜底 | 工作流跑起来时自动带审批和审计 |
 | SUSTAIN | v1.3.0 | 全链路验证 + `wrapToolCall` 联动 | 跑完一轮自动反思 + 进化，喂下一轮 |
 
-> **简单说**：FDE 离场后留下的从「图纸 + 说明书」变成「按图纸造好且自己跑着的工厂」。现有 `registry.ts` 动态注册（v1.0.8 起从 `.sofagent/subagents/*.yml` 加载自定义 Agent）早已铺好轨道——激活链是往轨道上放车厢。详见 docs/guides/fde-activation-chain.md（从 [GitHub 仓库](https://github.com/KongFangXun/sofagent) 获取）。
+> **简单说**：FDE 离场后留下的从「图纸 + 说明书」变成「按图纸造好且自己跑着的工厂」。现有 `registry.ts` 动态注册早已铺好轨道——激活链是往轨道上放车厢。详见 docs/guides/fde-activation-chain.md（从 [GitHub 仓库](https://github.com/KongFangXun/sofagent-archive) 获取）。
 
 > **workflow.yml 标准格式（v1.2.6+）**：FDE 交付的 `workflow.yml` 使用**嵌套格式**——`workflow:` 根节点下包含 `name`、`description`、`nodes`（每节点 `id`/`name`/`agent`/`type`/`task`/`actions`，依赖用 `depends_on: [<id>]`）。激活链同时兼容旧版平铺格式（无 `workflow:` 包裹层），但新交付物应使用嵌套标准。
 
@@ -1080,7 +1080,7 @@ AI 时代组织应是「GitHub 式协作」（树形：主干 + 枝条 + 审阅 
 
 > **一句话总结**：FDE 不是拍脑袋发明的方法论——它把 Palantir 的交付纪律、行业对数字员工的操作性定义、国标的本体建模要求，转译成一套企业能用大白话聊完的诊断流程。信它，是因为每一条都有出处可查。
 
-→ 深挖：sofagent 仓库 docs/PHILOSOPHY.md · docs/THANKS.md（从 [GitHub 仓库](https://github.com/KongFangXun/sofagent) 获取）
+→ 深挖：sofagent 仓库 docs/PHILOSOPHY.md · docs/THANKS.md（从 [GitHub 仓库](https://github.com/KongFangXun/sofagent-archive) 获取）
 
 
 ## 附录

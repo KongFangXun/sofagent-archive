@@ -21,7 +21,6 @@
 - [文档收录纪律（THANKS 一行制 / VALIDATION 三行制 / 归档分层）](#文档收录纪律thanks-一行制--validation-三行制--归档分层)
 - [撤回与降级留痕（删除既有条目时）](#撤回与降级留痕删除既有条目时)
 - [文档体例（H1 语言 / 术语大小写）](#文档体例h1-语言--术语大小写)
-- [目前最需要的帮助](#目前最需要的帮助)
 - [Seeking Co-maintainers](#seeking-co-maintainers)
 - [行为准则](#行为准则)
 - [License](#license)

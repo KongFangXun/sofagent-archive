@@ -47,7 +47,7 @@
 
 ### Windows 开发踩坑（PowerShell 移植必读）
 
-> 来源：Windows 11 + PowerShell 5.1 实地勘察（2026-06）。核心 8 坑：UTF-8 BOM / 控制台编码 / .gitattributes 换行 / if-表达式 / switch-break / 数组摊平 / WSLENV / BSD sed。详见 [PS5兼容踩坑清单](https://github.com/KongFangXun/sofagent/issues?q=label%3Awindows)。
+> 来源：Windows 11 + PowerShell 5.1 实地勘察。核心 8 坑：UTF-8 BOM / 控制台编码 / .gitattributes 换行 / if-表达式 / switch-break / 数组摊平 / WSLENV / BSD sed。详见 [PS5兼容踩坑清单](https://github.com/KongFangXun/sofagent-archive/issues?q=label%3Awindows)。
 
 
 ### 概念→文件速查
