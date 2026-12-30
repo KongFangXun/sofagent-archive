@@ -26,5 +26,5 @@ description: >
 
 ## 相关链接
 
-- sofagent 主仓：https://github.com/KongFangXun/sofagent
+- sofagent 主仓：https://github.com/KongFangXun/sofagent-archive
 - 开发日志：docs/changelog/v1.5/v1.5.9.md（章七 进化面插件化）

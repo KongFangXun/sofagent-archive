@@ -23,5 +23,5 @@ description: >
 
 ## 相关链接
 
-- sofagent 主仓：https://github.com/KongFangXun/sofagent
+- sofagent 主仓：https://github.com/KongFangXun/sofagent-archive
 - 开发日志：docs/changelog/v1.8/v1.8.0.md（Q21 收口批：rsi-corpus 插件接入根构建与 npm 发布面）

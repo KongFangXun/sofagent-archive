@@ -28,5 +28,5 @@ description: >
 
 ## 相关链接
 
-- sofagent 主仓：https://github.com/KongFangXun/sofagent
+- sofagent 主仓：https://github.com/KongFangXun/sofagent-archive
 - 开发日志：docs/changelog/v1.4/v1.4.0.md（DSH 插件家族）

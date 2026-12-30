@@ -21,5 +21,5 @@ FDE 进场与能力流通——把企业业务梳理成 AI 能力，并让这些
 
 ## 相关链接
 
-- sofagent 主仓：https://github.com/KongFangXun/sofagent
+- sofagent 主仓：https://github.com/KongFangXun/sofagent-archive
 - 开发日志：docs/changelog/v1.4/v1.4.0.md（DSH 插件家族）
