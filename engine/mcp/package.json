@@ -33,9 +33,9 @@
     "url": "https://github.com/KongFangXun/sofagent-archive.git"
   },
   "bugs": {
-    "url": "https://github.com/KongFangXun/sofagent/issues"
+    "url": "https://github.com/KongFangXun/sofagent-archive/issues"
   },
-  "homepage": "https://github.com/KongFangXun/sofagent#readme",
+  "homepage": "https://github.com/KongFangXun/sofagent-archive#readme",
   "dependencies": {
     "@sofagent/ab-test": "1.9.0",
     "@sofagent/audit": "1.9.0",

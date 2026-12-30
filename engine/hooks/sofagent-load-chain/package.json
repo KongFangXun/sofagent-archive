@@ -24,9 +24,9 @@
     "url": "https://github.com/KongFangXun/sofagent-archive.git"
   },
   "bugs": {
-    "url": "https://github.com/KongFangXun/sofagent/issues"
+    "url": "https://github.com/KongFangXun/sofagent-archive/issues"
   },
-  "homepage": "https://github.com/KongFangXun/sofagent#readme",
+  "homepage": "https://github.com/KongFangXun/sofagent-archive#readme",
   "devDependencies": {
     "@types/node": "^24.13.3",
     "typescript": "^7.0.2",
