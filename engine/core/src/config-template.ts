@@ -8,7 +8,7 @@
 import { VERSION } from './shared/constants';
 
 export const CONFIG_TEMPLATE = `# sofagent 审计配置
-# 文档: https://github.com/KongFangXun/sofagent#配置
+# 文档: https://github.com/KongFangXun/sofagent-archive#配置
 # 生成方式: sofagent audit --init
 #
 # sofagent 审计只检查进入 staging 的文件。

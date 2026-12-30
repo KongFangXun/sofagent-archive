@@ -89,7 +89,7 @@ fi
 
 # ── ④ main 最近一次提交的三条 workflow 结论（本脚本新增）──
 echo "=== ④ main 最近一次提交的 workflow 结论 ==="
-REPO_SLUG="${SOFAGENT_REPO_SLUG:-KongFangXun/sofagent}"
+REPO_SLUG="${SOFAGENT_REPO_SLUG:-KongFangXun/sofagent-archive}"
 if ! command -v gh >/dev/null 2>&1; then
   _say_fail "gh 不可用 —— 无法验证 main 的三条 workflow（按非通过处理，不静默跳过）"
 else

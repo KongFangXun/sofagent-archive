@@ -142,14 +142,14 @@
 > 📊 **部署后可自动收到这些**：**审计守护日报**（今天拦了多少次违规）——由引擎自动生成推送，不需要人工干预（配好 `data/config/audit-report.json` 的 `target` + `schedule` 即生效）。**周报 / 月报 / 季度无 FDE 对照报告仍在排期中**——配置项的 `weekly` / `monthly` 是预留值，实现侧目前**仅 daily 实装**（自陈见 `engine/daemon` 的 audit-report-push 模块）；扩容预警尚未实现。
 >详见 [FDE/GUIDE.md §5.10 离场](../FDE/GUIDE.md#510-离场五大能力)。
 
-### 两种装法（v1.2.0）
+### 两种装法
 
 **全量安装**（`bash install.sh`）：底座 + 编排 + FDE + daemon，企业驻场部署用。**底座 only**（`install.sh --base-only`）：仅审计 + 回溯核心，开发者 CI 集成用。详见 [ARCHITECTURE §安装包边界](./ARCHITECTURE.md#安装包边界与部署架构v132-定位校准)。
 
 ### 安装
 
 ```bash
-git clone https://github.com/KongFangXun/sofagent.git
+git clone https://github.com/KongFangXun/sofagent-archive.git
 cd sofagent && bash install.sh
 ```
 

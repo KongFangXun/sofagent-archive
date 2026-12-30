@@ -240,9 +240,9 @@ gh_retry() {
   done
   printf '%s' "$_out"
 }
-GH_DESC=$(gh_retry repos/KongFangXun/sofagent --jq .description)
-GH_HOME=$(gh_retry repos/KongFangXun/sofagent --jq .homepage)
-GH_TOPIC_COUNT=$(gh_retry repos/KongFangXun/sofagent --jq '.topics | length')
+GH_DESC=$(gh_retry repos/KongFangXun/sofagent-archive --jq .description)
+GH_HOME=$(gh_retry repos/KongFangXun/sofagent-archive --jq .homepage)
+GH_TOPIC_COUNT=$(gh_retry repos/KongFangXun/sofagent-archive --jq '.topics | length')
 # 🔴 失效凭证守卫：token 失效时 gh api 把 JSON 错误体打到 **stdout**（非 stderr），
 # 2>/dev/null 拦不住——三变量各自捕获到 112 字节的「Bad credentials」文本，均非空
 # → 走不进下方 SKIP 分支 → 错误体被当 description 解析 = 假红两连
@@ -263,7 +263,7 @@ if [ -z "$GH_DESC" ] && [ -z "$GH_HOME" ] && [ -z "$GH_TOPIC_COUNT" ]; then
 fi
 
 # ── 断言 ⓪：topics 面（v1.6.0 BUG-40——GH_TOPIC_COUNT 此前采集后从不参与断言）──
-GH_TOPIC_LIST=$(gh_retry repos/KongFangXun/sofagent --jq '.topics | join(",")' || echo "")
+GH_TOPIC_LIST=$(gh_retry repos/KongFangXun/sofagent-archive --jq '.topics | join(",")' || echo "")
 if [ -n "$GH_TOPIC_COUNT" ]; then
   ASSERTS=$((ASSERTS + 1))
   if [ "$GH_TOPIC_COUNT" -lt 10 ] || [ "$GH_TOPIC_COUNT" -gt 20 ]; then

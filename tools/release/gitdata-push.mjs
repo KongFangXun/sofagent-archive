@@ -31,7 +31,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
-const REPO_SLUG = 'KongFangXun/sofagent';
+const REPO_SLUG = 'KongFangXun/sofagent-archive';
 const BRANCH = 'main';
 
 // ── 参数 ──
