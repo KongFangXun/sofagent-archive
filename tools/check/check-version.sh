@@ -1597,13 +1597,13 @@ fi
 echo ""
 
 # ── 20. 安装入口归档冻结分支 main 对账（退役后 tag 钉定改分支钉定）──────────────
-# README.md / README.en.md / bootstrap.sh 三处不得残留 refs/tags/vX.Y.Z，
+# README.md / README.en.md / bootstrap.sh / docs/LIMITATIONS.md 四处不得残留 refs/tags/vX.Y.Z，
 # 且全部安装 URL 须以归档冻结分支 main 前缀开头（与哈希对账基准同源自洽）。
-echo "=== 20. 安装入口分支对账（README × bootstrap · 零 tag 钉定） ==="
+echo "=== 20. 安装入口分支对账（README × bootstrap × LIMITATIONS · 零 tag 钉定） ==="
 ENTRY_TAG_HITS=0
 ENTRY_URL_BAD=""
 ENTRY_MAIN_PREFIX="https://raw.githubusercontent.com/KongFangXun/sofagent-archive/main/"
-for _ef in README.md README.en.md bootstrap.sh; do
+for _ef in README.md README.en.md bootstrap.sh docs/LIMITATIONS.md; do
   _ef_tag_hits=$(grep -oE 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+' "${PROJECT_ROOT}/${_ef}" 2>/dev/null | wc -l | tr -d ' ')
   ENTRY_TAG_HITS=$((ENTRY_TAG_HITS + _ef_tag_hits))
   while IFS= read -r _eu; do
@@ -1617,7 +1617,7 @@ if [[ "$ENTRY_TAG_HITS" -ne 0 ]]; then
   echo -e "  ${RED}✗${NC} 安装入口残留 refs/tags/vX.Y.Z 共 ${ENTRY_TAG_HITS} 处——退役后须钉归档冻结分支 main"
   ERRORS=$((ERRORS + 1))
 else
-  echo -e "  ${GREEN}✓${NC} 安装入口三文件 refs/tags/v[0-9]+\.[0-9]+\.[0-9]+ 命中数 = 0"
+  echo -e "  ${GREEN}✓${NC} 安装入口四文件 refs/tags/v[0-9]+\.[0-9]+\.[0-9]+ 命中数 = 0"
   CHECKS=$((CHECKS + 1))
 fi
 if [[ -n "$ENTRY_URL_BAD" ]]; then
