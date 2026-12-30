@@ -1,8 +1,7 @@
 name: Release
+# 已退役归档：自动发布链已摘除，仅保留手动触发以便应急回滚（2026-12-30 所有者裁）
 
 on:
-  release:
-    types: [published]
   workflow_dispatch:
 
 jobs:

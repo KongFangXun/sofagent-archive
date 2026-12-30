@@ -1,3 +1,6 @@
+# 已退役归档（2026-12-30）：依赖更新已停，保留本文件仅作历史记录
+# 各条目 open-pull-requests-limit: 0 —— Dependabot 不再为本仓开依赖 PR
+#
 # Dependabot 依赖追踪配置
 # 文档：https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 #
@@ -13,6 +16,7 @@ updates:
   # 🟡 LangGraph 三件套——周检查
   - package-ecosystem: "npm"
     directory: "/engine/orchestrator"
+    open-pull-requests-limit: 0
     schedule:
       interval: "weekly"
       day: "monday"
@@ -29,6 +33,7 @@ updates:
   # 🟢 通用工具库——周检查
   - package-ecosystem: "npm"
     directory: "/engine/audit"
+    open-pull-requests-limit: 0
     schedule:
       interval: "weekly"
       day: "monday"
@@ -42,6 +47,7 @@ updates:
 
   - package-ecosystem: "npm"
     directory: "/engine/orchestrator"
+    open-pull-requests-limit: 0
     schedule:
       interval: "weekly"
       day: "monday"
@@ -59,6 +65,7 @@ updates:
   # 切换完成后：删除下方旧包名段，取消新包名段注释
   - package-ecosystem: "npm"
     directory: "/engine/orchestrator"
+    open-pull-requests-limit: 0
     schedule:
       interval: "weekly"
       day: "monday"
@@ -89,6 +96,7 @@ updates:
   # rc 版本更新快，日检查；actualDependencies 在 engine/orchestrator/package.json（v1.3.4 起）
   - package-ecosystem: "npm"
     directory: "/engine/orchestrator"
+    open-pull-requests-limit: 0
     schedule:
       interval: "daily"
     allow:
@@ -104,6 +112,7 @@ updates:
   # GitHub Actions 版本追踪
   - package-ecosystem: "github-actions"
     directory: "/"
+    open-pull-requests-limit: 0
     schedule:
       interval: "weekly"
       day: "monday"
