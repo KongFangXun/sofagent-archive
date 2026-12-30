@@ -298,7 +298,7 @@ screenshot above shows the sibling A1 scenario (.env sensitive-file commit block
 **Full install** (Node.js ≥ 18, download and review before running)—**installed on the enterprise devices running the AI nodes**:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/KongFangXun/sofagent-archive/refs/tags/v1.9.0/bootstrap.sh -o bootstrap.sh
+curl -fsSL https://raw.githubusercontent.com/KongFangXun/sofagent-archive/main/bootstrap.sh -o bootstrap.sh
 less bootstrap.sh     # review the script first
 , bootstrap.sh && rm bootstrap.sh
 ```

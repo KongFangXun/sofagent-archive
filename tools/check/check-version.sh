@@ -1596,36 +1596,35 @@ if $DOC_PLACEHOLDER_OK; then
 fi
 echo ""
 
-# ── 20. 安装入口 tag 对账（v1.3.6 B3 · fresh-eyes B1 防复发）──────────────────
-# README.md / README.en.md / bootstrap.sh 三处 refs/tags/vX.Y.Z 必须互相一致；
-# 与 package.json version 不一致时 WARN（发版后需 bump 属预期中间态，不阻断）；
-# 三方自身不一致时 ERROR 阻断（安装入口互相打架 = 用户装到不同版本）。
-echo "=== 20. 安装入口 tag 对账（README × bootstrap · 全量 tag 集合） ==="
-# v1.5.5：原实现用 head -1 只取每文件首个匹配——bootstrap.sh 内第二个 tag（LIB_BASE_URL）
-#   漂移不可见；且「落后于当前版本」只计警告、pr-check 未加 --strict，门禁实际不阻断。
-#   v1.5.4 实锤：INSTALL_URL 指 v1.5.3 / LIB_BASE_URL 指 v1.5.4，而本脚本报绿。
-#   现改为「全量 tag 集合 == {refs/tags/v${SSOT_VERSION}}」硬断言，落后即 ERROR。
-ENTRY_TAG_MISSING=""
-ENTRY_TAG_SET=""
+# ── 20. 安装入口归档冻结分支 main 对账（退役后 tag 钉定改分支钉定）──────────────
+# README.md / README.en.md / bootstrap.sh 三处不得残留 refs/tags/vX.Y.Z，
+# 且全部安装 URL 须以归档冻结分支 main 前缀开头（与哈希对账基准同源自洽）。
+echo "=== 20. 安装入口分支对账（README × bootstrap · 零 tag 钉定） ==="
+ENTRY_TAG_HITS=0
+ENTRY_URL_BAD=""
+ENTRY_MAIN_PREFIX="https://raw.githubusercontent.com/KongFangXun/sofagent-archive/main/"
 for _ef in README.md README.en.md bootstrap.sh; do
-  _ef_tags=$(grep -oE 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+' "${PROJECT_ROOT}/${_ef}" 2>/dev/null | sort -u || true)
-  if [[ -z "$_ef_tags" ]]; then
-    ENTRY_TAG_MISSING="${ENTRY_TAG_MISSING} ${_ef}"
-  else
-    ENTRY_TAG_SET="${ENTRY_TAG_SET}"$'\n'"${_ef_tags}"
-  fi
+  _ef_tag_hits=$(grep -oE 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+' "${PROJECT_ROOT}/${_ef}" 2>/dev/null | wc -l | tr -d ' ')
+  ENTRY_TAG_HITS=$((ENTRY_TAG_HITS + _ef_tag_hits))
+  while IFS= read -r _eu; do
+    [[ -z "$_eu" ]] && continue
+    if [[ "$_eu" != "${ENTRY_MAIN_PREFIX}"* ]]; then
+      ENTRY_URL_BAD="${ENTRY_URL_BAD} ${_ef}:${_eu}"
+    fi
+  done < <(grep -oE 'https://raw\.githubusercontent\.com/[A-Za-z0-9_./-]+' "${PROJECT_ROOT}/${_ef}" 2>/dev/null || true)
 done
-ENTRY_TAG_UNIQ=$(printf '%s\n' "$ENTRY_TAG_SET" | grep -v '^$' | sort -u || true)
-ENTRY_TAG_COUNT=$(printf '%s\n' "$ENTRY_TAG_UNIQ" | grep -v '^$' | wc -l | tr -d ' ')
-if [[ -n "$ENTRY_TAG_MISSING" ]]; then
-  echo -e "  ${RED}✗${NC} 安装入口 tag 缺失：${ENTRY_TAG_MISSING}"
-  ERRORS=$((ERRORS + 1))
-elif [[ "$ENTRY_TAG_COUNT" != "1" || "$ENTRY_TAG_UNIQ" != "refs/tags/v${SSOT_VERSION}" ]]; then
-  echo -e "  ${RED}✗${NC} 安装入口 tag 集合 ≠ {refs/tags/v${SSOT_VERSION}}（共 ${ENTRY_TAG_COUNT} 个）："
-  printf '%s\n' "$ENTRY_TAG_UNIQ" | grep -v '^$' | sed 's/^/      /'
+if [[ "$ENTRY_TAG_HITS" -ne 0 ]]; then
+  echo -e "  ${RED}✗${NC} 安装入口残留 refs/tags/vX.Y.Z 共 ${ENTRY_TAG_HITS} 处——退役后须钉归档冻结分支 main"
   ERRORS=$((ERRORS + 1))
 else
-  echo -e "  ${GREEN}✓${NC} 安装入口 tag 三处全量一致且与当前版本对齐：${ENTRY_TAG_UNIQ}"
+  echo -e "  ${GREEN}✓${NC} 安装入口三文件 refs/tags/v[0-9]+\.[0-9]+\.[0-9]+ 命中数 = 0"
+  CHECKS=$((CHECKS + 1))
+fi
+if [[ -n "$ENTRY_URL_BAD" ]]; then
+  echo -e "  ${RED}✗${NC} 安装 URL 不以 ${ENTRY_MAIN_PREFIX} 开头：${ENTRY_URL_BAD}"
+  ERRORS=$((ERRORS + 1))
+else
+  echo -e "  ${GREEN}✓${NC} 安装 URL 均以 ${ENTRY_MAIN_PREFIX} 开头"
   CHECKS=$((CHECKS + 1))
 fi
 echo ""
@@ -1648,45 +1647,32 @@ fi
 echo ""
 
 # ── 20b. bootstrap lib 哈希对账（v1.4.5 P0 防复发）────────────────────────
-# 第 20 项只管「refs/tags/vX.Y.Z 版本号字符串」，管不到「被钉文件的实际内容」。
+# 第 20 项只管「安装 URL 分支与零 tag 钉定」，管不到「被钉文件的实际内容」。
 # v1.4.5 实锤：INSTALL_SHA256 回填之后又改了 config.sh（set -u 炸弹修复），
 # 主安装路径 fail-closed 100% 装不上（用户看到「可能被劫持」红色告警），
 # 而本脚本当时报全绿——7 个哈希里只有 1 个有验收式。此处逐一对账全部 lib。
-# 🔴 双基准：tag 已打 → 对账 tag 内容（发版后契约）；tag 未打但 INSTALL_URL 已随版同步
-#    （bump 已落盘）→ 对账**工作树**内容。后者是拦住「钉值按 bump 前内容计算」的唯一
-#    时机——bump 会改写 install.sh / lib 的版本串，钉值必须在 bump 之后重算；该时序错
-#    一旦带进 tag，主安装路径对全部用户 fail-closed（用户看到「可能被劫持」红色告警）。
-echo "=== 20b. bootstrap lib 哈希对账（钉值 vs tag 实际内容） ==="
+# 🔴 退役后单一基准：归档冻结分支 main 工作树内容——回填哈希后不得再改任一被钉文件，
+#    否则主安装路径对全部用户 fail-closed。
+echo "=== 20b. bootstrap lib 哈希对账（钉值 vs 工作树（归档冻结分支 main）） ==="
 BOOTSTRAP_LIB_MISS=0
-B_BASE=""; B_BASE_DESC=""
-if git rev-parse "refs/tags/v${SSOT_VERSION}" >/dev/null 2>&1; then
-  B_BASE="refs/tags/v${SSOT_VERSION}"
-  B_BASE_DESC="v${SSOT_VERSION} tag"
-else
-  B_URL_TAG=$(grep -oE 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+' "${PROJECT_ROOT}/bootstrap.sh" 2>/dev/null | head -1 || true)
-  if [[ "$B_URL_TAG" = "refs/tags/v${SSOT_VERSION}" ]]; then
-    B_BASE_DESC="工作树（tag 未打 · INSTALL_URL 已随版同步）"
-  else
-    echo -e "  ${YELLOW}⚠${NC} 本地无 tag v${SSOT_VERSION} 且 INSTALL_URL 仍指 ${B_URL_TAG:-无}（窗口态），跳过 lib 哈希对账（发版后自动生效）"
-    WARNINGS=$((WARNINGS + 1))
-  fi
-fi
-# v1.5.5：三处 tag 同源自洽硬断言（URL 的 tag / LIB 的 tag / 哈希对账所用 tag）——
-#   原 20b 只比「钉值哈希 vs 该 tag 的文件内容」，不看 INSTALL_URL 实际指向哪个 tag：
+B_BASE=""
+B_BASE_DESC="工作树（归档冻结分支 main）"
+# 同源硬断言：INSTALL_URL / LIB_BASE_URL 均须含归档冻结分支 main 前缀——
+#   原 20b 只比「钉值哈希 vs tag 文件内容」，不看 INSTALL_URL 实际指向：
 #   v1.5.4 的 URL/哈希跨 tag 错位恰落此盲区（INSTALL_URL→v1.5.3 而 INSTALL_SHA256 是 v1.5.4 值，
 #   本脚本报绿，用户下载 v1.5.3 install.sh 与 v1.5.4 钉值比对 → fail-closed 装不上）。
-B_URL_TAG=$(grep -E '^INSTALL_URL=' "${PROJECT_ROOT}/bootstrap.sh" 2>/dev/null | grep -oE 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)
-B_LIB_TAG=$(grep -E '^LIB_BASE_URL=' "${PROJECT_ROOT}/bootstrap.sh" 2>/dev/null | grep -oE 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)
-B_EXPECT_TAG="refs/tags/v${SSOT_VERSION}"
-if [[ "$B_URL_TAG" == "$B_EXPECT_TAG" && "$B_LIB_TAG" == "$B_EXPECT_TAG" ]]; then
-  echo -e "  ${GREEN}✓${NC} INSTALL_URL / LIB_BASE_URL 的 tag 均与当前版本同源（${B_EXPECT_TAG}）"
+B_URL_PREFIX="https://raw.githubusercontent.com/KongFangXun/sofagent-archive/main/"
+B_URL_TAG=$(grep -E '^INSTALL_URL=' "${PROJECT_ROOT}/bootstrap.sh" 2>/dev/null | grep -oE 'https://raw\.githubusercontent\.com/[A-Za-z0-9_./-]+' | head -1 || true)
+B_LIB_TAG=$(grep -E '^LIB_BASE_URL=' "${PROJECT_ROOT}/bootstrap.sh" 2>/dev/null | grep -oE 'https://raw\.githubusercontent\.com/[A-Za-z0-9_./-]+' | head -1 || true)
+if [[ "$B_URL_TAG" == "$B_URL_PREFIX"* && "$B_LIB_TAG" == "$B_URL_PREFIX"* ]]; then
+  echo -e "  ${GREEN}✓${NC} INSTALL_URL / LIB_BASE_URL 均含归档冻结分支 main 前缀（${B_URL_PREFIX}）"
   CHECKS=$((CHECKS + 1))
 else
-  echo -e "  ${RED}✗${NC} bootstrap 内 tag 非同源：INSTALL_URL=${B_URL_TAG:-无} LIB_BASE_URL=${B_LIB_TAG:-无} 期望 ${B_EXPECT_TAG}"
+  echo -e "  ${RED}✗${NC} bootstrap 内安装 URL 非同源：INSTALL_URL=${B_URL_TAG:-无} LIB_BASE_URL=${B_LIB_TAG:-无} 期望前缀 ${B_URL_PREFIX}"
   ERRORS=$((ERRORS + 1))
 fi
 if [[ -n "$B_BASE_DESC" ]]; then
-  # 内容读取：tag 态取 tag blob / tag 前取工作树文件（口径由 B_BASE_DESC 随行打印）
+  # 内容读取：归档冻结分支 main 工作树文件（口径由 B_BASE_DESC 随行打印）
   if [[ -n "$B_BASE" ]]; then
     _b_blob() { git show "${B_BASE}:$1" 2>/dev/null; }
   else

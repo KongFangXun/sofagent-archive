@@ -1,34 +1,34 @@
 #!/usr/bin/env bash
 # bootstrap.sh · sofagent 一行安装入口（装在企业跑 AI 节点的设备上）· 已退役归档，仅安全修复
-# 钉值纪律：钉值始终指向已发布 tag（与 INSTALL_URL 同 tag 自洽）——发版窗口期维持上一已发版 tag 值 + 哈希待阶段九打 tag 回填，发版后即指向本版 tag。install.sh 行数随版本演进，此处不自述（行数数字永远会漂，删除优于维护）。
-# 用法：curl -fsSL https://raw.githubusercontent.com/KongFangXun/sofagent-archive/refs/tags/v1.9.0/bootstrap.sh -o bootstrap.sh && bash bootstrap.sh
+# 钉值纪律：钉值始终指向归档冻结分支 main（与 INSTALL_URL 同源自洽），7 个哈希与工作树逐一对账；install.sh 行数随版本演进，此处不自述（行数数字永远会漂，删除优于维护）。
+# 用法：curl -fsSL https://raw.githubusercontent.com/KongFangXun/sofagent-archive/main/bootstrap.sh -o bootstrap.sh && bash bootstrap.sh
 # 离线：./bootstrap.sh --local /path/to/install.sh
 # 透传：curl ... | bash -s -- --base-only
 set -euo pipefail
 # ERR trap 品牌兜底：崩溃时用户看到产品信息而非裸 bash 报错（v1.3.2 P0-B1/P2-37）
 trap 'echo "❌ sofagent bootstrap 失败（exit $?）——请截图此信息到 GitHub Issues（github.com/KongFangXun/sofagent-archive/issues）"' ERR
-# v1.3.5 #31: 锁定已发布 tag（当前 refs/tags/v1.9.0）——main 浮动导致装到的版本不可复现；
-#   升级时改此 tag 与 README 安装段同步。
-INSTALL_URL="https://raw.githubusercontent.com/KongFangXun/sofagent-archive/refs/tags/v1.9.0/install.sh"
+# v1.3.5 #31: 锁定归档冻结分支 main（当前 /main/）——tag 浮动与发版窗口错位导致装到的版本不可复现；
+#   归档冻结分支内容变更时改此 URL 与 README 安装段同步。
+INSTALL_URL="https://raw.githubusercontent.com/KongFangXun/sofagent-archive/main/install.sh"
 # ════════════════════════════════════════════════════════════════════════
 # v1.4.3 P2-f（F-07）：下载完整性校验（curl | bash 信任模型加固）
 # install.sh 是将被 bash 直接执行的代码——下载通道（HTTPS 上的 raw.githubusercontent）
-# 被劫持即任意代码执行。锁 sha256 后：内容与发版时不一致 → 拒绝执行（fail-closed）。
-# ⚠️ 发版同步纪律：每次发新 tag，更新下方 7 个哈希（install.sh + 6 个 lib 文件）
-#   计算命令（在新 tag 打好后执行）：
-#     git show vX.Y.Z:install.sh | shasum -a 256
-#     for f in $LIB_FILES; do git show vX.Y.Z:engine/scripts/lib/$f | shasum -a 256; done
+# 被劫持即任意代码执行。锁 sha256 后：内容与归档冻结分支 main 不一致 → 拒绝执行（fail-closed）。
+# ⚠️ 归档同步纪律：归档冻结分支 main 内容变更时，更新下方 7 个哈希（install.sh + 6 个 lib 文件）
+#   计算命令（在归档冻结分支工作树上执行）：
+#     shasum -a 256 install.sh
+#     for f in $LIB_FILES; do shasum -a 256 engine/scripts/lib/$f; done
 #   🔴 时序陷阱：回填哈希之后**不得再改**任一被钉文件——改了必须重算重填。
 #      （v1.4.5 实锤：回填在前、config.sh 的 set -u 修复在后，主安装路径
 #        fail-closed 100% 装不上，且用户看到的是「可能被劫持」红色告警。）
 #      机器校验见 tools/check/check-version.sh 第 20 项（lib 哈希逐一对账）。
-#   发布清单同步提醒：docs/changelog/releasing/ 09-tag.md（tag 发布阶段）
+#   发布清单同步提醒：docs/changelog/releasing/ 09-tag.md（归档冻结分支维护）
 # ════════════════════════════════════════════════════════════════════════
-INSTALL_SHA256="a21b1d3c967bcf1c76c57fe165041b3e79afaa0398bca056616249d8e4ba9dc8"  # v1.9.0 预计算（install.sh 与 tag URL bump 同 commit）
+INSTALL_SHA256="92fab2e2da077042fc2349fd11b70dd658e1345460add309a6b7b1ac5847d87e"  # 归档冻结分支 main 工作树哈希（与 INSTALL_URL 同源）
 # v1.3.8 P0-1 兜底：install.sh 依赖同目录 engine/scripts/lib/ 下 6 个模块——
 #   此前 bootstrap 只下载孤立 install.sh，source 立即失败（安装链全断根因）。
 #   现在同时下载 lib 全部文件到同目录结构，让 install.sh 的 source 可达。
-LIB_BASE_URL="https://raw.githubusercontent.com/KongFangXun/sofagent-archive/refs/tags/v1.9.0/engine/scripts/lib"
+LIB_BASE_URL="https://raw.githubusercontent.com/KongFangXun/sofagent-archive/main/engine/scripts/lib"
 LIB_FILES="platform-detect.sh file-deploy.sh daemon-register.sh post-install.sh daemon-lib.sh config.sh"
 # lib 文件 sha256（与 LIB_FILES 顺序一一对应；file-deploy.sh / post-install.sh
 # 沿用上一版起值（v1.5.4 周期 lib 零改动——git diff v1.5.3..HEAD --stat -- engine/scripts/lib/ 为空）；

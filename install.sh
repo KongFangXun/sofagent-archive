@@ -176,11 +176,11 @@ ensure_repo_integrity() {
 
   warn "检测到运行时依赖缺失（${LIB_DIR}）——当前是孤立 install.sh 场景（如 curl 单文件下载）"
   info "正在自救：git clone 完整仓库后重新进入安装..."
-  # v1.4.7 批次 M P1-2：clone 自救必须钉定发版 tag——此前拉 main HEAD（未校验），
+  # v1.4.7 批次 M P1-2：clone 自救必须钉定归档冻结分支 main——此前拉 main HEAD（未校验），
   # 用户走了 bootstrap 的 sha256 校验通道，实际执行的却是未校验的 main HEAD
-  # install.sh（「被校验的 ≠ 被执行的」）。现按本文件 VERSION 钉 tag，并对外层
+  # install.sh（「被校验的 ≠ 被执行的」）。现按归档冻结分支 main 钉定，并对外层
   # 哈希钉定做自锚定校验（SOFAGENT_INSTALL_SHA256 由 bootstrap.sh 注入）。
-  local pinned_tag="v${VERSION}"
+  local pinned_tag="main"
   if command -v git &>/dev/null; then
     local rescue_tmp
     rescue_tmp="$(mktemp -d /tmp/sofagent-rescue-XXXXXX)"
@@ -330,10 +330,10 @@ if [ "${REMOTE_MODE}" = "1" ]; then
   REMOTE_TMP="$(mktemp -d /tmp/sofagent-remote-XXXXXX)"
   if command -v git &>/dev/null; then
     # 深水 P1-E：clone stderr 不再全吞（进度过滤保留错误行）；pipefail 语义单测证实
-    if ! git clone --depth 1 --branch "v${VERSION}" https://github.com/KongFangXun/sofagent-archive.git "$REMOTE_TMP" 2> >(grep -vE '^(Cloning|remote:|Receiving|Resolving)' >&2) || [ ! -f "$REMOTE_TMP/install.sh" ]; then
-      err "git clone 失败（tag v${VERSION}），请检查网络或手动 git clone"; exit 1
+    if ! git clone --depth 1 --branch "main" https://github.com/KongFangXun/sofagent-archive.git "$REMOTE_TMP" 2> >(grep -vE '^(Cloning|remote:|Receiving|Resolving)' >&2) || [ ! -f "$REMOTE_TMP/install.sh" ]; then
+      err "git clone 失败（分支 main），请检查网络或手动 git clone"; exit 1
     fi
-    ok "仓库已克隆到: ${REMOTE_TMP}（钉定 v${VERSION}）"; cd "$REMOTE_TMP"
+    ok "仓库已克隆到: ${REMOTE_TMP}（钉定 main）"; cd "$REMOTE_TMP"
     # v1.5.7 F39：哈希自锚定（与 rescue 路径同形态逻辑）——bootstrap 通道下外层
     # SOFAGENT_INSTALL_SHA256 已校验下载的 install.sh，这里对克隆树的 install.sh
     # 重算比对（fail-closed）：tag 被移走/重打（内容变了）时在此拦截，防止
