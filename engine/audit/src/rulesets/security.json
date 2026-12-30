@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "sofagent 安全子集——仅安全相关规则，适合 CI 严格模式",
   "author": "sofagent",
-  "homepage": "https://github.com/KongFangXun/sofagent",
+  "homepage": "https://github.com/KongFangXun/sofagent-archive",
   "rules": [
     {
       "id": "sec-hardcoded-secrets",

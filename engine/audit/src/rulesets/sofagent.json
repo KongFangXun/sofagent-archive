@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "sofagent 默认规则集——覆盖安全/质量/工程规范三大维度的 git diff 模式规则",
   "author": "sofagent",
-  "homepage": "https://github.com/KongFangXun/sofagent",
+  "homepage": "https://github.com/KongFangXun/sofagent-archive",
   "rules": [
     {
       "id": "no-hardcoded-secrets",

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "金融行业 overlay——反洗钱留痕 + 交易审计双通道 + 监管报送（v1.3.7 交付④）",
   "author": "sofagent",
-  "homepage": "https://github.com/KongFangXun/sofagent",
+  "homepage": "https://github.com/KongFangXun/sofagent-archive",
   "rules": [
     {
       "id": "fin-aml-trail",

@@ -5,7 +5,7 @@
   "version": "1.9.0",
   "seam": "non-seam:tool-set",
   "seamSemantics": "非宿主事件接入（tool 集 + CLI 命令）——快照 / 回滚按需调用",
-  "icon": "https://raw.githubusercontent.com/KongFangXun/sofagent/main/docs/assets/sofagent.png",
+  "icon": "https://raw.githubusercontent.com/KongFangXun/sofagent-archive/main/docs/assets/sofagent.png",
   "uiHints": {
     "brandColor": {
       "label": "品牌色",

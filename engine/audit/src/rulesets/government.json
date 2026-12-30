@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "政务行业 overlay——数据不出专网 + 国密算法 + 等保三级（v1.3.7 交付④）",
   "author": "sofagent",
-  "homepage": "https://github.com/KongFangXun/sofagent",
+  "homepage": "https://github.com/KongFangXun/sofagent-archive",
   "rules": [
     {
       "id": "gov-data-egress",

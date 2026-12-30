@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "sofagent 官方 AST 规则引擎示范规则集（sofagent-ruleset-ast）——语义级规则 + OWASP ASI01/ASI04，社区照此写自己的引擎",
   "author": "sofagent",
-  "homepage": "https://github.com/KongFangXun/sofagent",
+  "homepage": "https://github.com/KongFangXun/sofagent-archive",
   "rules": [
     {
       "id": "no-eval",
