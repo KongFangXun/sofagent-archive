@@ -150,6 +150,7 @@ function gitOutDetailed(args: string[]): { ok: true; out: string } | { ok: false
     const out = execFileSync('git', args, {
       encoding: 'utf-8',
       stdio: ['pipe', 'pipe', 'pipe'],
+      env: process.env, // Node 24 下显式传 env，确保测试隔离期 process.env 重赋值对子进程生效
       maxBuffer: 64 * 1024 * 1024, // 百万级文件仓库兜底（与旧 A18 一致）
     });
     return { ok: true, out };
