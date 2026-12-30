@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ============================================================
-# sofagent install.sh · 企业设备安装器 · v1.9.0
+# sofagent install.sh · 企业设备安装器（已退役归档，仅安全修复）· v1.9.0
+# 现行六仓见 https://github.com/KongFangXun/sofagent 的 FAMILY.md
 # ============================================================
 # 将 sofagent 约束层部署到企业跑 AI 节点的设备上，让 Agent 获得监控约束。
 #
@@ -53,7 +54,7 @@ VERSION="1.9.0"
 
 # ERR trap 品牌兜底（v1.3.8 P0-1）：对齐 bootstrap.sh——此前 install.sh 全文无 trap，
 # 任何未处理失败都是裸 bash 报错 exit 1；现在统一输出产品化指路信息。
-trap 'echo "❌ sofagent install 失败（exit $?，行 ${LINENO:-?}）——请截图此信息到 GitHub Issues（github.com/KongFangXun/sofagent/issues）"' ERR
+trap 'echo "❌ sofagent install 失败（exit $?，行 ${LINENO:-?}）——请截图此信息到 GitHub Issues（github.com/KongFangXun/sofagent-archive/issues）"' ERR
 
 # ── 颜色输出（合并两套）──
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; BLUE='\033[0;34m'
@@ -126,7 +127,8 @@ is_volatile_dir() {
 # ── 帮助（v1.3.8 P0-1 前移：--help 不依赖 lib/仓库完整性，任何场景直接可答）──
 show_help() {
   cat <<EOF
-sofagent install.sh v${VERSION} — 企业设备安装器（平台无关）
+sofagent install.sh v${VERSION} — 企业设备安装器（已退役归档，仅安全修复）
+现行六仓见 https://github.com/KongFangXun/sofagent 的 FAMILY.md
 
 用法:
   bash install.sh                       默认模式：平台无关安装（只写 ~/.sofagent/）+ FDE Skill
@@ -185,7 +187,7 @@ ensure_repo_integrity() {
     # URL 硬编码官方仓库（与 --remote 分支一致，不接受外部输入）
     # 🔴 --branch 钉 tag + 克隆内文件须真正存在（annotated tag 被删/未推时 clone 失败进 fail-closed 兜底）
     # 深水 P1-E：clone stderr 进程替换过滤（进度行滤掉、错误行保留）；布尔结构与原形态一致
-    if git clone --depth 1 --branch "$pinned_tag" https://github.com/KongFangXun/sofagent.git "$rescue_tmp" 2> >(grep -vE '^(Cloning|remote:|Receiving|Resolving)' >&2) \
+    if git clone --depth 1 --branch "$pinned_tag" https://github.com/KongFangXun/sofagent-archive.git "$rescue_tmp" 2> >(grep -vE '^(Cloning|remote:|Receiving|Resolving)' >&2) \
       && [ -f "$rescue_tmp/install.sh" ]; then
       ok "完整仓库已克隆到: ${rescue_tmp}（钉定 ${pinned_tag}）"
       # v1.4.7 批次 M P1-2：哈希自锚定——bootstrap 通道下外层已校验 install.sh
@@ -221,7 +223,7 @@ ensure_repo_integrity() {
     err "git 不可用——孤立 install.sh 无法自救"
   fi
   err "请用以下任一完整安装方式重试："
-  err "  1. git clone https://github.com/KongFangXun/sofagent.git && cd sofagent && bash install.sh"
+  err "  1. git clone https://github.com/KongFangXun/sofagent-archive.git && cd sofagent-archive && bash install.sh"
   err "  2. bash install.sh --remote    （自动 clone 完整仓库再安装）"
   exit 1
 }
@@ -321,14 +323,14 @@ if [ "$QUICK_MODE" = "0" ]; then
 fi
 
 # ── 远程安装模式（curl pipe bash 场景）──
-# 安全说明：remote 模式仅从 GitHub 官方域名（github.com/KongFangXun/sofagent）git clone，URL 硬编码，不接受外部输入
+# 安全说明：remote 模式仅从 GitHub 官方域名（github.com/KongFangXun/sofagent-archive）git clone，URL 硬编码，不接受外部输入
 if [ "${REMOTE_MODE}" = "1" ]; then
   info "远程安装模式——克隆仓库..."
   # v1.4.7 批次 M P1-2：与 clone 自救同构钉定发版 tag——此前拉 main HEAD 未校验
   REMOTE_TMP="$(mktemp -d /tmp/sofagent-remote-XXXXXX)"
   if command -v git &>/dev/null; then
     # 深水 P1-E：clone stderr 不再全吞（进度过滤保留错误行）；pipefail 语义单测证实
-    if ! git clone --depth 1 --branch "v${VERSION}" https://github.com/KongFangXun/sofagent.git "$REMOTE_TMP" 2> >(grep -vE '^(Cloning|remote:|Receiving|Resolving)' >&2) || [ ! -f "$REMOTE_TMP/install.sh" ]; then
+    if ! git clone --depth 1 --branch "v${VERSION}" https://github.com/KongFangXun/sofagent-archive.git "$REMOTE_TMP" 2> >(grep -vE '^(Cloning|remote:|Receiving|Resolving)' >&2) || [ ! -f "$REMOTE_TMP/install.sh" ]; then
       err "git clone 失败（tag v${VERSION}），请检查网络或手动 git clone"; exit 1
     fi
     ok "仓库已克隆到: ${REMOTE_TMP}（钉定 v${VERSION}）"; cd "$REMOTE_TMP"
@@ -358,7 +360,7 @@ if [ "${REMOTE_MODE}" = "1" ]; then
     fi
   else
     err "git 不可用——远程安装需要 git。请先安装 git 或使用完整安装方式："
-    err "  git clone https://github.com/KongFangXun/sofagent.git && cd sofagent && bash install.sh"
+    err "  git clone https://github.com/KongFangXun/sofagent-archive.git && cd sofagent-archive && bash install.sh"
     exit 1
   fi
 fi
